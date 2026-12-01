@@ -1,11 +1,11 @@
-# Major Comment 2 — Regulatory source audit and interpretation corrections
+# Regulatory source audit and interpretation corrections
 
 ## Purpose
 
 The 2021 Iranian National Standard (INSO) PDF supplied for this revision was
 checked against the 14 formalized rules in Table 2. This audit is separate from
 the 18-IFC and 72-mutation implementation-consistency experiments. It does not
-claim independent expert adjudication; that requires qualified reviewers.
+claim independent expert adjudication; that requires qualified expert assessors.
 
 ## Source identity and scope
 
@@ -70,16 +70,16 @@ single-flight scope, and the conditional 16/22-riser exception.
 
 ## Independent expert validation protocol
 
-Two qualified reviewers should independently assess a blinded subset before
-seeing software outputs. At least one reviewer should have industrial/petroleum
+Two qualified expert assessors should independently assess a blinded subset before
+seeing software outputs. At least one expert assessor should have industrial/petroleum
 stair design experience and one should have regulatory/code-compliance
 experience. Each should record (1) source clause and edition, (2) whether the
 profile applies, (3) target component classification, (4) measurement datum and
 unit, (5) normative force, (6) correct threshold/exception, and (7) expected
 result. Disagreements should be adjudicated and retained in a decision log.
 
-Report inter-reviewer agreement before adjudication and software-versus-adjudicated
+Report inter-assessor agreement before adjudication and software-versus-adjudicated
 agreement after adjudication. Keep `NOT_APPLICABLE` separate from
 `INSUFFICIENT_INFORMATION`; do not calculate accuracy for Rule 5 as if it were a
-mandatory binary rule. Do not populate expert outcomes until actual reviewers
+mandatory binary rule. Do not populate expert outcomes until actual expert assessors
 have completed the assessment.

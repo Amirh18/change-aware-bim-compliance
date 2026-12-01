@@ -1,8 +1,8 @@
-# Major Comment 5 — Explicit profile selection (rc5 candidate)
+# Explicit profile selection (rc5 candidate)
 
 > **Release context (1 December 2026):** This is a historical rc5 implementation record. The profile pathway is included in v1.2.0; author-reported Windows tests passed 28/28 targeted and 53/53 total. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
 
-## Reviewer concern and response approach
+## Technical motivation
 
 The formula benchmark previously evaluated all 14 expressions even when the project jurisdiction or stair configuration was not established. We retain this experiment as a computational implementation-consistency test and introduce a separate, executable profile-aware pathway. No original benchmark rule, ontology dependency, SHACL shape, IFC fixture, repaired mutation runner, or recorded timing sample was changed.
 
@@ -17,7 +17,7 @@ The formula benchmark previously evaluated all 14 expressions even when the proj
 | `OSHA_1926_CONSTRUCTION` | Construction stair handrail height only; R14, 30–37 in or 36–37 in for the top edge also serving as handrail. Other OSHA provisions are not implemented. |
 | `GENERAL_BUILDING_UNSUPPORTED` | No implemented general-building regulatory rules. Not an all-pass report. |
 
-References for scope: ISO 14122-3:2016, official catalogue https://www.iso.org/standard/61282.html ; OSHA 29 CFR 1926.1050 https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1050 and 1926.1052(c)(6)–(7) https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1052 . Numerical/source-specific interpretation follows the earlier Comment 2 audit and remains pending independent review; this does not assert that the full ISO text was independently reverified.
+References for scope: ISO 14122-3:2016, official catalogue https://www.iso.org/standard/61282.html ; OSHA 29 CFR 1926.1050 https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1050 and 1926.1052(c)(6)–(7) https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.1052 . Numerical/source-specific interpretation follows the regulatory source audit and remains pending independent review; this does not assert that the full ISO text was independently reverified.
 
 R3 is a classifier; R5 is advisory, never binary compliance. R6–R8 require spiral, single-flight context. R7/R8 use the conditional 16/22-riser mechanism; an exception for >16 requires documented feasibility evidence. R9 requires single straight-flight context. R10 and R11 require supplemental landing and fall/guardrail data; R12–R14 require appropriate measurement datums. The existing source module conservatively reports unresolved branch status where >22 risers are supplied without feasibility evidence; a consolidated unconditional maximum failure is future work. For a spiral target, the application of general provisions R1/R2/R4/R9/R10 is withheld until a documented source interpretation (`section6_applies` and `section6_basis`) is supplied. This is a conservative prototype gate, not a claim that general and spiral provisions are legally mutually exclusive. Multiple applicable jurisdictions may be assessed as separate reports; combining them or resolving legal conflicts is not implemented.
 
@@ -40,7 +40,7 @@ python -m pytest -q --junitxml=artifacts/pytest-rc5.xml
 
 The two comparison commands are separate from the archived Windows scalability and mutation outputs. The expected targeted test count is 28; the expected pytest function count with the original 36 tests and 17 additional tests is 53, subject to execution. IFCOpenShell and pySHACL are not installed in the current authoring container. Subsequently, the author supplied Windows console output showing 28/28 targeted and 53/53 complete pytest tests passed on rc5 (2026-11-30). The rc4 results retain their original scope, environment and source provenance.
 
-## Suggested manuscript additions (draft for author verification)
+## Technical summary for manuscript preparation
 
 **Methodology:** Before source-aware evaluation, the governing profile and its basis are explicitly supplied together with per-target evidence describing the access function, stair configuration and measurement context. An RDF-linked applicability layer separates unsupported profiles, out-of-scope targets, missing information, mandatory checks, advisory guidance and classification outcomes. For context-dependent provisions, evaluation is withheld when the requisite evidence is absent. The context-aware reference implementation uses explicit measurement bindings and supplemental records, and conservatively re-evaluates the contextual result set when the governing profile or context changes, even when the graph is unchanged. The original 14-expression SPARQL/SHACL benchmark remains a deliberately profile-independent computational workload.
 
@@ -48,6 +48,3 @@ The two comparison commands are separate from the archived Windows scalability a
 
 **Limitations:** The source-aware pathway is a separate Python reference implementation, not a newly validated profile-specific SPARQL/SHACL or GUI pipeline. It depends on supplied jurisdiction, applicability and measurement evidence; the source interpretation remains provisional, particularly the supplied INSO draft's publication status. Automated IFC configuration/measurement provenance, multi-jurisdiction conflict handling, complete regulatory coverage, and independent expert assessments remain open. No profile-aware incremental timing improvement is claimed.
 
-## Suggested response to reviewer (draft)
-
-We agree that simultaneous execution of expressions from different source profiles cannot establish project-level regulatory compliance. We retained the original 72-case experiment and scalability workloads as computational tests rather than recoding their outcomes as legal compliance. We introduced an explicit source-aware profile selection mechanism with documented jurisdiction and component scope, distinct advisory/classification outcomes, conditional spiral-stair provisions, and measurement-datum requirements. The accompanying synthetic demonstration separates the straight-stair M015-style edit from the spiral advisory context and demonstrates an applicability change without a graph edit. The implementation and tests are provided in the updated research package. We clarify the limits of the current IFC extractor, legacy GUI and SHACL benchmark; the separate contextual evaluator is not yet a complete jurisdiction-specific compliance system. Independent review of the governing source interpretations is still pending.

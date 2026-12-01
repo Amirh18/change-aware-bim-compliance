@@ -341,7 +341,7 @@
     :ruleStatus "prototype" .
 
 ###############################################################
-# Source-aware regulatory interpretation metadata (Major Comment 2)
+# Source-aware regulatory interpretation metadata
 # These annotations are not consumed by the legacy formula-only benchmark.
 # They preserve source force, profile, and applicability conditions so that
 # future regulatory evaluation does not conflate numeric execution with law.

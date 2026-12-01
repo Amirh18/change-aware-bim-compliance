@@ -2,9 +2,9 @@
 
 > **Release context (1 December 2026):** This document records the earlier Linux SPARQL-only pilot. The author-executed Windows SPARQL and SHACL benchmark in WINDOWS_VALIDATION_2026-11-30.md is the primary timing evidence. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
 
-# Major Comment 4 — Controlled semantic-graph and rule-set-size scalability study
+# Controlled semantic-graph and rule-set-size scalability study
 
-## Reviewer concern
+## Technical motivation
 
 The confidential IFC used in the main case study is 57,889,608 bytes, but its
 study-specific RDF graph contains 1,144 triples, 49 stair-flight targets, 59

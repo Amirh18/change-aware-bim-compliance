@@ -1,4 +1,4 @@
-"""Controlled RDF/SHACL scalability benchmark for Major Comment 4.
+"""Controlled RDF/SHACL scalability benchmark.
 
 The benchmark scales the semantic target population while keeping the 14 active
 rule definitions fixed. It compares exhaustive validation with ontology-driven

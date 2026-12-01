@@ -253,10 +253,10 @@ The existing 72-case M021-M040 records remain formula-level tests: the fixture's
 `IfcStair.PredefinedType` and `IfcStairFlight.PredefinedType` are unset, and the
 protocol does not encode intermediate-landing feasibility. They therefore do
 not establish legal applicability for Rules 5-8. See
-`docs/MAJOR_COMMENT_2_REGULATORY_SOURCE_AUDIT.md` and
+`docs/REGULATORY_SOURCE_AUDIT.md` and
 `tests/test_regulatory_applicability.py`.
 
 
-## Scalability benchmark (Major Comment 4)
+## Scalability benchmark
 
-A separate controlled RDF graph-size benchmark scales 49–2,000 flight targets with the 14 active SPARQL rules fixed. It records full-query timing, selector overhead, selective-query timing, and parity. The 2,000-flight graph contains 32,898 triples; all four required transitions were selected without misses, and the full-query versus selector-inclusive selective pipeline ratio was 2.98× in the recorded SPARQL-only run. See `docs/MAJOR_COMMENT_4_SCALABILITY_STUDY.md` and `data/results/scalability_study.json`. These are synthetic graph results, not IFC end-to-end or SHACL performance.
+A separate controlled RDF graph-size benchmark scales 49–2,000 flight targets with the 14 active SPARQL rules fixed. It records full-query timing, selector overhead, selective-query timing, and parity. The 2,000-flight graph contains 32,898 triples; all four required transitions were selected without misses, and the full-query versus selector-inclusive selective pipeline ratio was 2.98× in the recorded SPARQL-only run. See `docs/SCALABILITY_STUDY.md` and `data/results/scalability_study.json`. These are synthetic graph results, not IFC end-to-end or SHACL performance.

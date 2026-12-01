@@ -464,7 +464,7 @@ class ChangeImpactAnalyzer:
         if rule_id not in (9, 10) or component_key[0] != "IfcStairFlight":
             return True
         if self.relations is None:
-            # Backward compatible for synthetic rules-only tests; reviewers
+            # Backward compatible for synthetic rules-only tests; users
             # should not interpret these results as validated applicability.
             return True
         parents = {parent for child, pred, parent in self.relations

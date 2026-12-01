@@ -1,4 +1,4 @@
-# Major Comment 6 — dimensional normalization and conflicting IFC inputs
+# dimensional normalization and conflicting IFC inputs
 
 > **Release context (1 December 2026):** The later author-executed Windows results supersede pre-execution statements: 29/29 targeted tests, 82/82 total tests and parity on 14 synthetic IFC fixtures after repair. The private-model summary is transcribed; the detailed private audit is excluded. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
 
@@ -37,12 +37,11 @@ Expected: 29 targeted and 82 full passes, zero skips in Windows; parity true for
 python src/ifc_unit_check.py --models "C:\path\to\your\confidential.ifc" --shacl --out artifacts/private_unit_audit.json
 ```
 
-The resulting report includes GlobalIds, STEP IDs, values and unit metadata. Do not publish or upload the confidential IFC or its identifiable audit without permission. A de-identified aggregate of counts and a few authorized anonymized conflict examples is sufficient for reviewer evidence. Confirm correct dimensions with the model author; never repair a 304.8 ratio on the basis of the ratio alone.
+The resulting report includes GlobalIds, STEP IDs, values and unit metadata. Do not publish or upload the confidential IFC or its identifiable audit without permission. A de-identified aggregate of counts and a few authorized anonymized conflict examples is sufficient for documented experimental evidence. Confirm correct dimensions with the model author; never repair a 304.8 ratio on the basis of the ratio alone.
 
-## Suggested manuscript additions — pending Windows results
+## Historical development-stage technical summary
 
 **Methodology:** Before evaluating dimensional constraints, the unit-aware diagnostic resolves lengths from the declared project unit or explicit occurrence-property/quantity override, retains source-specific provenance and checks the normalized values against corresponding native attributes. No inference of unit identity is made from value magnitude. Conflicting or uninterpretable inputs are omitted from the semantic graph, so affected formula-level checks become insufficient-information rather than false compliance classifications. Counts are evaluated separately without unit scaling. This diagnostic is distinct from the original historical formula experiments and the source-context reference implementation.
 
 **Limitations:** A ratio near 304.8 does not establish correct physical values. The large IFC's mixed-unit discrepancy therefore remains unresolved without verified export conventions or author-confirmed measurements. The original saved-edit results demonstrate computation over the encoded graph, not physical regulatory correctness. The strict reader covers a limited set of native and occurrence fields, not complete IFC geometry, property inheritance or automatic reconciliation; legacy GUI/extractor integration is pending.
 
-**Proposed response:** We agree that declared project units alone cannot establish trustworthy dimensions in an inconsistent IFC export. We implemented a separate unit-aware IFC-to-RDF checking pathway that records source-specific unit metadata, respects explicit overrides and withholds inconsistent or unresolved inputs rather than applying a guessed conversion. The supplied synthetic validation protocol exercises equivalent physical values across five unit systems, an explicit override, the observed conversion-ratio pattern and invalid-data cases. The final experimental counts and the outcome of any authorized confidential-model diagnostic will be inserted after Windows execution. The original historical results are retained with their unit-provenance limitations explicitly stated.

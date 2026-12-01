@@ -1,8 +1,8 @@
-# Major Comment 7 — Component-level state transitions (rc7 candidate)
+# Component-level state transitions (rc7 candidate)
 
 > **Release context (1 December 2026):** This records the historical rc7 implementation and protocol now included in v1.2.0. The final Windows update at the end of this file supersedes earlier pending-result statements (14/14 targeted, 96/96 full, 72/72 cases, 84/84 required changes, zero misses). See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
 
-## Reviewer concern and response strategy
+## Technical motivation
 
 Model-level rule aggregation can hide a change on an individual component. The archived Windows M050 result reports aggregate changes for Rules 3, 5 and 10; the historical GUI comparator also reports Rule 1. Rule 1 is FAIL in both aggregate snapshots. Do not equate aggregate FAIL-to-FAIL with identical component states, or label disappearance of an evaluable failure as physical correction. The historical comparator's extra Rule 1 outcome is retained in its archived record.
 
@@ -30,13 +30,10 @@ Python 3.13.5 / RDFLib 7.5.0 (see JSON environment record): 13 new graph tests p
 4. `python src/run_component_transition_study.py --cases all --out artifacts/component_72.json` (target 72 complete; compare aggregates to archived Windows outputs, all required pairs selected by augmented selection, full and reconstructed SPARQL/SHACL status agreement). Do not predict aggregate counts or masking rates before execution. Both JSON and CSV are produced. `--no-shacl` is only a development option, not acceptable as the final dual-engine run.
 5. `python -m pytest -v --junitxml=artifacts/pytest-rc7.xml` (target 96 pass, no skips). Retain all outputs and upload the new shareable records. No confidential file is needed for this experiment.
 
-## Manuscript insertion — verified graph findings; complete after Windows data
+## Historical development-stage summary of graph findings
 
 The revised comparison treats the rule–component pair as the basic unit of evaluation. Changes are detected over the union of the baseline and proposal target inventories, distinguishing missing inputs from nonapplicability and absent targets. The dependency-selected set is augmented by target-inventory changes to support complete report reconstruction. The baseline report is updated only at selected pairs and compared with an exhaustive evaluation of the proposal. This prevents unchanged aggregate rule statuses from concealing changes in individual components. Four controlled RDF demonstrations yielded eight pair-level transitions, five of which were masked by unchanged aggregate detail; all eight were selected and all reconstructed SPARQL state maps matched exhaustive evaluation. The M050 RDF surrogate exhibited a masked FAIL-to-INSUFFICIENT_INFORMATION transition, not a newly introduced or corrected physical violation. Actual IFC/SHACL results and the frequency of masked transitions in the 72-case protocol must be inserted after Windows verification.
 
-## Proposed reviewer response (draft, not submitted)
-
-We agree that aggregate status comparison can obscure important component-level changes. We implemented a component-indexed state comparison, including explicit target inventory changes and selective reconstruction of the complete compliance-state report. Controlled RDF demonstrations illustrate both newly introduced and resolved failures that remain hidden in aggregate results, as well as a failure becoming unevaluable after input removal. The M050 surrogate specifically supports the latter explanation for the extra Rule 1 prediction. The original aggregate comparison is retained for reproducibility. We will report the actual M050 component-level IFC results, exhaustive versus reconstructed pair-level agreement, and masked-transition counts across the 72-case protocol once the pinned Windows experiment has completed. These are formalized-rule outcomes, not independently established regulatory ground truth.
 
 ## Prior validation provenance
 

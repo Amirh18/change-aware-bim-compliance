@@ -6,8 +6,8 @@
 >
 > Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour
 
-This is the published **v1.2.0 research reproducibility package** for the revised
-JCEM manuscript. The [GitHub release](https://github.com/Amirh18/change-aware-bim-compliance/releases/tag/v1.2.0)
+This is the published **v1.2.0 research reproducibility package** for the
+manuscript. The [GitHub release](https://github.com/Amirh18/change-aware-bim-compliance/releases/tag/v1.2.0)
 was published on 1 December 2026 at commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`.
 The author-supplied version-specific Zenodo DOI is [10.5281/zenodo.24709093](https://doi.org/10.5281/zenodo.24709093);
 independent retrieval and archive-content verification remain pending.
@@ -15,6 +15,8 @@ The externally supplied IFC model is not included.
 See [release documentation](docs/RELEASE_V1.2.0.md) for scope and provenance.
 The main branch may contain post-release documentation corrections; use the
 immutable v1.2.0 tag to identify the released source.
+
+**Submission context:** The manuscript is prepared for its initial journal submission. Development notes and historical candidate labels refer to internal research preparation, not journal peer review. Topic-based documentation on `main` replaces earlier internal-draft labels; the published v1.2.0 tag and archived evidence remain unchanged. The retained `data/provenance/stair_ontology_rc6.ttl` is an unmodified historical development snapshot; any internal development labels within it are not journal feedback.
 
 ## Repository layout
 
@@ -81,7 +83,7 @@ change-aware-bim-compliance/
     ├── DATA_AVAILABILITY_TEMPLATE.md
     ├── DATA_DICTIONARY.md
     ├── DEPENDENCY_SELECTION.md
-    ├── MAJOR_COMMENT_2_REGULATORY_SOURCE_AUDIT.md
+    ├── REGULATORY_SOURCE_AUDIT.md
     ├── RELEASE_V1.2.0.md
     ├── RELEASE_NOTES.md
     └── REPRODUCTION_VALIDATION.md
@@ -162,7 +164,7 @@ The corrected author-executed experiment of 2026-11-22 is deposited at
 A separate baseline diagnostic of 2026-11-24 UTC is deposited at
 `data/results/baseline_final_check.json`. Timing values are observations, not exact reproducibility targets.
 
-### Source-aware regulatory applicability (Major Comment 2)
+### Source-aware regulatory applicability
 
 The supplied INSO 2021 draft source (issued standard number unconfirmed) was audited against the 14 formalized rules. The
 new `src/regulatory_applicability.py` module provides a conservative, separate
@@ -181,18 +183,18 @@ python -m pytest -q tests/test_regulatory_applicability.py
 ```
 
 The source audit and expert-review protocol are documented in
-`docs/MAJOR_COMMENT_2_REGULATORY_SOURCE_AUDIT.md` and the fillable
-`docs/MAJOR_COMMENT_2_EXPERT_VALIDATION_WORKSHEET.xlsx`. The existing 72-case fixture
+`docs/REGULATORY_SOURCE_AUDIT.md` and the fillable
+`docs/EXPERT_VALIDATION_WORKSHEET.xlsx`. The existing 72-case fixture
 does not identify the stair as spiral and does not encode intermediate-landing
 feasibility; cases M021-M040 therefore test formula execution, not the legal
 applicability of Rules 5-8. The new module requires explicit context and does not
 automatically infer that context from IFC yet.
 
-### Controlled semantic-graph scalability study (Major Comment 4)
+### Controlled semantic-graph scalability study
 
 The primary benchmark is the author-executed Windows run of 2026-11-30 (Python 3.11.1, RDFLib 7.6.0, pySHACL 0.40.2), with 49–2,000 flights and 4/8/14 existing rules. At 2,000 flights and 14 rules the median full/selective ratios were 2.94× (SPARQL) and 28.92× (SHACL). All 15 configurations reported no missed required SPARQL-reference changes and both SHACL parity checks. These are synthetic RDF validation-stage measurements, not end-to-end IFC results. The legacy 72-case comparator repair reproduced every archived non-timing case field. The rc4 timing record is retained as historical evidence; later dependency metadata corrections are not retroactively included in those timings.
 
-See `docs/WINDOWS_VALIDATION_2026-11-30.md` for protocol, exact commands, limitations and provenance. Primary raw data are in `data/results/windows_2026-11-30/`. The original `scalability_study.json/.csv`, `scalability_rule_sensitivity.json/.csv` and preliminary figure are retained as historical Linux SPARQL-only pilot evidence and must not be pooled with Windows timings. `docs/MAJOR_COMMENT_4_SCALABILITY_STUDY.md` describes that earlier pilot.
+See `docs/WINDOWS_VALIDATION_2026-11-30.md` for protocol, exact commands, limitations and provenance. Primary raw data are in `data/results/windows_2026-11-30/`. The original `scalability_study.json/.csv`, `scalability_rule_sensitivity.json/.csv` and preliminary figure are retained as historical Linux SPARQL-only pilot evidence and must not be pooled with Windows timings. `docs/SCALABILITY_STUDY.md` describes that earlier pilot.
 
 ### Optional baseline checks
 
@@ -230,7 +232,7 @@ For optional GUI visualization, install `matplotlib`, `numpy`, and `networkx` in
 
 The profile-aware, strict-unit and component-report pathways are separate research
 implementations, not a fully integrated regulatory-certified GUI. See the detailed
-commands and constraints in the corresponding Major Comment 5–7 documents.
+commands and constraints in the corresponding profile, unit-normalization and component-transition documentation.
 
 For the component-level reconstruction experiment:
 
@@ -266,19 +268,19 @@ The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is reta
 
 The rc4 extension added ontology-declared dependencies for Rules 1-14, a graph-delta selector, and a separate structural-change experiment. Rule 15 is prototype-only. See `docs/DEPENDENCY_SELECTION.md`. The extension is not part of the previously deposited v1.1.0 archive. The rc4 snapshot is retained for benchmark provenance. The pinned Windows regression and benchmark reports are included; regulatory adjudication remains pending.
 
-## Historical rc5 development stage — explicit regulatory profile selection (Major Comment 5)
+## Historical rc5 development stage — explicit regulatory profile selection
 
 The validated rc4 numerical experiment and Windows output files are retained unchanged.
 The new, separate RDF-linked Python profile-aware evaluator is in `src/profile_check.py`.
-See `docs/MAJOR_COMMENT_5_PROFILE_SELECTION.md` for the supported profiles, example
+See `docs/PROFILE_SELECTION.md` for the supported profiles, example
 commands, observed targeted tests and important scope limitations. The profile-aware
 path is not the existing GUI or SHACL benchmark and is not an expert-certified legal check.
 The author reported 28/28 targeted and 53/53 complete pytest tests passing on Windows (2026-11-30, Python 3.11.1). The console record was supplied; the XML should be preserved locally. No separate DOI was assigned to rc5.
 
-## Historical rc6 development stage — strict IFC dimensional normalization (Major Comment 6)
+## Historical rc6 development stage — strict IFC dimensional normalization
 
-`src/ifc_unit_check.py` is a separate read-only IFC-to-RDF formula diagnostic that preserves measurement provenance and withholds unresolved/conflicting inputs. The 14 new synthetic IFC fixtures under `data/unit_demo/` exercise declared unit conversion, explicit overrides and deliberately inconsistent or missing data. See `docs/MAJOR_COMMENT_6_IFC_UNITS.md` for Windows commands and scope. The author reported 29/29 targeted and 82/82 complete Windows tests after correcting three synthetic fixtures, plus parity on all 14 fixtures and the private-model audit. Historical extraction, GUI, formulas and benchmark artifacts are retained.
+`src/ifc_unit_check.py` is a separate read-only IFC-to-RDF formula diagnostic that preserves measurement provenance and withholds unresolved/conflicting inputs. The 14 new synthetic IFC fixtures under `data/unit_demo/` exercise declared unit conversion, explicit overrides and deliberately inconsistent or missing data. See `docs/IFC_UNITS.md` for Windows commands and scope. The author reported 29/29 targeted and 82/82 complete Windows tests after correcting three synthetic fixtures, plus parity on all 14 fixtures and the private-model audit. Historical extraction, GUI, formulas and benchmark artifacts are retained.
 
-## Historical rc7 development stage — component-level state comparison (Major Comment 7)
+## Historical rc7 development stage — component-level state comparison
 
-See `docs/MAJOR_COMMENT_7_COMPONENT_TRANSITIONS.md`. The new runner evaluates full and selective component-level state maps and tests complete report reconstruction; IFC identity uses GlobalId. Rule 9 metadata now includes `hasFlight`; the old TBox is preserved for historical replay. The author reported 14/14 targeted and 96/96 complete pytest tests passing in the pinned Windows environment, plus 72/72 component-level IFC experiments with 84 required transitions, zero misses and full SPARQL/SHACL reconstruction agreement. M050 contains one masked FAIL-to-insufficient-information transition. These are console-confirmed results; original XML/JSON/CSV records have not yet been incorporated. The profile, strict unit and component-report paths remain separate research implementations.
+See `docs/COMPONENT_TRANSITIONS.md`. The new runner evaluates full and selective component-level state maps and tests complete report reconstruction; IFC identity uses GlobalId. Rule 9 metadata now includes `hasFlight`; the old TBox is preserved for historical replay. The author reported 14/14 targeted and 96/96 complete pytest tests passing in the pinned Windows environment, plus 72/72 component-level IFC experiments with 84 required transitions, zero misses and full SPARQL/SHACL reconstruction agreement. M050 contains one masked FAIL-to-insufficient-information transition. These are console-confirmed results; original XML/JSON/CSV records have not yet been incorporated. The profile, strict unit and component-report paths remain separate research implementations.

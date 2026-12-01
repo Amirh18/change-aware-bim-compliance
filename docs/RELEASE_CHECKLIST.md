@@ -52,7 +52,7 @@ retained below for provenance, not as the current status.
 - [ ] Add tests for multiple storeys, cyclic relations, and geometry-derived dependencies.
 - [ ] Benchmark selector overhead and end-to-end GUI latency on a larger IFC/RDF graph.
 - [ ] Review regulatory applicability and ensure no synthetic result is described as code-ground-truth validation.
-- [x] Prepare a revised manuscript and supplemental-material draft with the bounded Approach A method and results.
+- [x] Prepare the initial-submission manuscript and supplemental materials with the bounded Approach A method and results.
 - [ ] Finalize manuscript and supplement after the pinned-environment IFC/SHACL regression suite and co-author review.
 - [ ] Keep this extension unreleased until the checks above are complete; do not reuse the v1.1.0 DOI for modified contents.
 
@@ -67,7 +67,7 @@ retained below for provenance, not as the current status.
 - [ ] Do not describe the compound graph study as an IFC-level or independent-project validation.
 
 
-## Major Comment 4 — controlled graph-scale benchmark
+## controlled graph-scale benchmark
 
 - [x] Add deterministic synthetic RDF graphs scaled from 49 to 2,000 stair-flight targets while keeping the 14 active rules fixed.
 - [x] Calibrate the 49-flight reference graph to the reported 17 stairs, 59 railings, and 26 storeys; disclose that it is not the confidential IFC.

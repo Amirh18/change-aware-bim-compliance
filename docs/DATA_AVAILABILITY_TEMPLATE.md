@@ -1,6 +1,6 @@
 # Data Availability Statement - v1.2.0
 
-The revised research source, ontology, synthetic IFC fixtures, mutation protocol,
+The research source, ontology, synthetic IFC fixtures, mutation protocol,
 recorded experimental data and reproducibility documentation are available at
 the [GitHub v1.2.0 release](https://github.com/Amirh18/change-aware-bim-compliance/releases/tag/v1.2.0).
 The author-supplied version-specific archive DOI is https://doi.org/10.5281/zenodo.24709093.

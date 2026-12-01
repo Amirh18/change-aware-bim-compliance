@@ -6,7 +6,7 @@ reported as legal applicability or regulatory compliance when required project
 context is absent.
 
 The module encodes only the source interpretation documented in
-``docs/MAJOR_COMMENT_2_REGULATORY_SOURCE_AUDIT.md``. It is a conservative
+``docs/REGULATORY_SOURCE_AUDIT.md``. It is a conservative
 pre-evaluation layer, not a substitute for professional code interpretation.
 """
 from __future__ import annotations

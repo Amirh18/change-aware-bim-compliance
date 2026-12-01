@@ -69,7 +69,7 @@ before release. Do not cite the v1.0.0 or v1.1.0 archive DOI for this extension.
 - Documented that Rules 10 and 11 are only partially represented by the old numeric formulas, and that OSHA §1926.1052(c)(7) must be distinguished from (c)(6).
 - The supplied INSO PDF leaves the standard-number and approval-date fields blank; obtain an issued/catalogue-verified copy before final bibliography submission.
 - Targeted regression set passed: 24 tests. Full repository test collection could not be completed in this environment because `ifcopenshell` is not installed; run the full suite in the pinned project environment before release.
-- These changes do not constitute independent expert adjudication or establish regulatory accuracy. The expert-validation worksheet must be completed by qualified reviewers before reporting expert-versus-software agreement.
+- These changes do not constitute independent expert adjudication or establish regulatory accuracy. The expert-validation worksheet must be completed by qualified expert assessors before reporting expert-versus-software agreement.
 
 
 ## Working Approach A package (v1.2.0-rc3; unreleased)
@@ -82,14 +82,14 @@ before release. Do not cite the v1.0.0 or v1.1.0 archive DOI for this extension.
 - This is an unreleased working extension; no version-specific Zenodo DOI is assigned. The pinned Python 3.11.1 IFC/SHACL suite remains a release gate.
 
 
-## Unreleased Approach A working candidate — v1.2.0-rc4 (Major Comment 4)
+## Unreleased Approach A working candidate — v1.2.0-rc4
 
 - Added `src/run_scalability_study.py` and `tests/test_scalability_study.py` for a controlled semantic RDF graph-size benchmark.
 - Scaled the number of stair-flight targets from 49 to 2,000 while keeping the 14 production SPARQL rules fixed. The 49-flight reference graph matches the reported entity counts of 17 stairs, 59 railings, and 26 storeys; it is synthetic and is not the confidential IFC.
 - The largest synthetic graph contains 32,898 triples, approximately 28.8 times the 1,144 triples reported for the confidential IFC graph.
 - The ontology-driven selector returned eight candidates and captured all four required status transitions at each scale point, with zero missed transitions and full/selective SPARQL parity on selected pairs.
 - At 2,000 flights, the median full 14-query SPARQL time was 2.256 s and the selective pipeline (including selector overhead) was 0.745 s (3.03×) in the final three-repetition run.
-- Added JSON/CSV results and a detailed protocol in `docs/MAJOR_COMMENT_4_SCALABILITY_STUDY.md`.
+- Added JSON/CSV results and a detailed protocol in `docs/SCALABILITY_STUDY.md`.
 - The recorded run is SPARQL-only in Linux/Python 3.13.5/RDFLib 7.5.0 because pySHACL was unavailable. No SHACL timing is claimed; repeat in the pinned research environment before final publication.
 - Added a separate rule-count sensitivity experiment using representative nested subsets of 4, 8, and 14 existing production rules at 49, 500, and 2,000 flights. The 4-rule subset is Rules 1, 2, 11, and 13; the 8-rule subset adds Rules 3, 4, 12, and 14; the 14-rule subset is the full active set. No new rule expressions are introduced.
 - At 2,000 flights, the 4-, 8-, and 14-rule full/selective-pipeline ratios were 0.87×, 1.74×, and 3.03×, respectively. The 4-rule selective path was slower because selector overhead exceeded the reduced query workload; this is retained as an important boundary condition.

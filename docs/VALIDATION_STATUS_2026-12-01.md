@@ -1,6 +1,6 @@
 # Cumulative validation status — 1 December 2026
 
-This staging copy preserves all rc7 executable code, tests, ontology, input fixtures, protocol and recorded historical data bytes. Only README.md, docs/MAJOR_COMMENT_7_COMPONENT_TRANSITIONS.md and this status note differ or are new; the manifest is regenerated. The original rc7 candidate is retained separately.
+At the release-staging stage, executable code, tests, ontology, input fixtures, protocol and recorded historical data were preserved. The published tag retains that snapshot. Subsequent topic-based documentation corrections on main do not change experimental findings.
 
 | Stage | Evidence | Status |
 |---|---|---|

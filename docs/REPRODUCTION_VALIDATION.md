@@ -120,7 +120,7 @@ The four compound-change regression tests passed. The combined targeted suite (d
 The full IFC/SHACL suite remains unrun in this review environment because IFCOpenShell and pySHACL are unavailable and network installation is disabled. The complete test suite and 72-case outcome verification remain required in the pinned Python 3.11.1 environment before any public release.
 
 
-## Major Comment 4 — graph-scale and rule-set-size sensitivity (SPARQL-only)
+## graph-scale and rule-set-size sensitivity (SPARQL-only)
 
 A controlled synthetic RDF graph-scale benchmark was run at 49, 100, 250, 500,
 1,000, and 2,000 stair-flight targets, keeping the 14 active production rules
@@ -142,5 +142,5 @@ These measurements were recorded in Linux/Python 3.13.5/RDFLib 7.5.0. pySHACL
 was unavailable; no SHACL timing is reported. Both experiments are synthetic
 RDF graph tests, not IFC parsing benchmarks or independent project validations.
 The pinned Python 3.11.1/RDFLib 7.6.0/pySHACL 0.40.2 execution remains required
-before publication. See `MAJOR_COMMENT_4_SCALABILITY_STUDY.md` and the JSON/CSV
+before publication. See `SCALABILITY_STUDY.md` and the JSON/CSV
 files under `data/results/`.
