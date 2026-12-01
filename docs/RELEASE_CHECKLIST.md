@@ -1,4 +1,28 @@
-# v1.1.0 release and archive checklist
+# Current release checklist - v1.2.0
+
+- [x] Complete author-executed Windows regression tests (96/96 reported).
+- [x] Complete author-reported 72-case component experiment (84/84 required transitions, zero misses).
+- [x] Preserve original rc4 Windows timing and verification records.
+- [x] Merge and verify source package on GitHub.
+- [x] Publish GitHub release v1.2.0 (tag commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`).
+- [x] Exclude the confidential IFC model and detailed diagnostic.
+- [x] Record author-supplied version-specific DOI: https://doi.org/10.5281/zenodo.24709093.
+- [x] Synchronize current documentation and citation metadata on main without moving the published tag.
+- [ ] Independently verify Zenodo record metadata, version, creators, licensing and deposited bytes against the release.
+- [ ] Archive remaining original rc5-rc7 Windows XML/JSON/CSV evidence if available; keep author-reported summaries labeled.
+- [ ] Confirm author/contributor attribution, licensing and manuscript submission declarations.
+
+Independent regulatory assessment was deferred; it is not represented as a
+completed validation task. The supplied INSO source remains a draft of
+unconfirmed issued-standard identity. Profile, unit and component-report
+pathways are separate research implementations. Historical checklists are
+retained below for provenance, not as the current status.
+
+---
+
+## Historical development checklist (v1.1.0 through rc4)
+
+### v1.1.0 release and archive checklist
 
 - [x] Inspect corrected Rule 13 protocol and recorded 72-case results.
 - [x] Author executed Rule 13 and MEP regression tests after GUI changes.

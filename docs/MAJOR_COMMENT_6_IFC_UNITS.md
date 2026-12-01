@@ -1,5 +1,7 @@
 # Major Comment 6 — dimensional normalization and conflicting IFC inputs
 
+> **Release context (1 December 2026):** The later author-executed Windows results supersede pre-execution statements: 29/29 targeted tests, 82/82 total tests and parity on 14 synthetic IFC fixtures after repair. The private-model summary is transcribed; the detailed private audit is excluded. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
+
 Unreleased rc6. The earlier real IFC diagnostic identified a native/Pset ratio of about 304.8 despite a millimetre project declaration. This is consistent with the international-foot-to-mm conversion factor, but is not evidence that either field is correctly encoded. The confidential IFC is not redistributed and has not been rerun in this candidate.
 
 ## Implementation

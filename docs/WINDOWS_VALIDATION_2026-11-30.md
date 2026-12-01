@@ -1,5 +1,7 @@
 # Author-executed Windows validation — 2026-11-30
 
+> **Release context (1 December 2026):** This is the original rc4 benchmark provenance. Its timings remain attributed to rc4 rather than v1.2.0. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
+
 **Status:** rc4 validated working snapshot; unreleased. The audit checks submitted reports, not a second independent execution. The original source archive and original fixtures are preserved; the exact repaired historical mutation runner is included. Production selector, ontology, rule formulas and SHACL code were not changed after the author run.
 
 The author executed the benchmark on 30 November 2026 using Windows 10 (build 16299), Python 3.11.1 (64-bit), RDFLib 7.6.0 and pySHACL 0.40.2, on an Intel64 Family 6 Model 69 processor with four visible logical CPUs. Memory size was not recorded. The Windows benchmark supersedes the earlier Linux SPARQL-only pilot as the manuscript performance record; results from the two environments are not pooled.

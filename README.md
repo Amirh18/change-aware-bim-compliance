@@ -6,10 +6,15 @@
 >
 > Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour
 
-This is the **v1.2.0 research reproducibility package**, prepared from the validated
-v1.2.0-rc7 source for the revised JCEM manuscript. The release tag and version-specific
-Zenodo DOI must be verified before citation. The externally supplied IFC model is not
-included. See `docs/RELEASE_V1.2.0.md` for the release scope, evidence and publication steps.
+This is the published **v1.2.0 research reproducibility package** for the revised
+JCEM manuscript. The [GitHub release](https://github.com/Amirh18/change-aware-bim-compliance/releases/tag/v1.2.0)
+was published on 1 December 2026 at commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`.
+The author-supplied version-specific Zenodo DOI is [10.5281/zenodo.24709093](https://doi.org/10.5281/zenodo.24709093);
+independent retrieval and archive-content verification remain pending.
+The externally supplied IFC model is not included.
+See [release documentation](docs/RELEASE_V1.2.0.md) for scope and provenance.
+The main branch may contain post-release documentation corrections; use the
+immutable v1.2.0 tag to identify the released source.
 
 ## Repository layout
 
@@ -35,6 +40,9 @@ change-aware-bim-compliance/
 │   ├── run_dependency_study.py   Rule 9/10 structural dependency experiment
 │   ├── run_compound_change_study.py Five compound multi-component graph-change patterns
 │   ├── run_scalability_study.py   Controlled RDF graph-scale benchmark
+│   ├── profile_check.py          Explicit regulatory-profile evaluator
+│   ├── ifc_unit_check.py         Strict read-only IFC unit diagnostic
+│   ├── run_component_transition_study.py  Component-level reconstruction experiment
 │   └── stair_ontology.ttl        OWL ontology (SHACL shapes are constructed in compliance_gui.py)
 ├── tests/
 │   ├── test_rule_regressions.py   Targeted regression checks
@@ -44,8 +52,15 @@ change-aware-bim-compliance/
 │   ├── test_dependency_metadata_consistency.py Ontology/query metadata consistency audit
 │   ├── test_mep_illustrative.py  Illustrative MEP checks
 │   ├── test_compound_change_study.py Compound graph-change regression
-│   └── test_scalability_study.py   Graph-scale and selective-query parity tests
+│   ├── test_scalability_study.py   Graph-scale and selective-query parity tests
+│   ├── test_regulatory_applicability.py  Source-aware applicability tests
+│   ├── test_profile_check.py      Regulatory-profile tests
+│   ├── test_ifc_unit_check.py     IFC unit tests
+│   └── test_component_transition_study.py  Component-transition tests
 ├── data/
+│   ├── profile_demo/             Synthetic profile examples
+│   ├── unit_demo/                Synthetic IFC unit fixtures
+│   ├── provenance/               Historical ontology
 │   ├── fixtures/
 │   │   ├── stair_mep_mutation_base.ifc
 │   │   └── stair_mep_illustrative_pass.ifc
@@ -58,12 +73,16 @@ change-aware-bim-compliance/
 │       ├── dependency_study.json
 │       ├── dependency_study.csv
 │       ├── compound_change_study.json / .csv
-│       └── scalability_study.json / .csv
+│       ├── scalability_study.json / .csv (historical pilot)
+│       ├── windows_2026-11-30/   Original rc4 Windows records
+│       ├── author_reported_2026-11-30/  Labeled later evidence summaries
+│       └── component_transition_rdf_demo.json
 └── docs/
     ├── DATA_AVAILABILITY_TEMPLATE.md
     ├── DATA_DICTIONARY.md
     ├── DEPENDENCY_SELECTION.md
     ├── MAJOR_COMMENT_2_REGULATORY_SOURCE_AUDIT.md
+    ├── RELEASE_V1.2.0.md
     ├── RELEASE_NOTES.md
     └── REPRODUCTION_VALIDATION.md
 ```
@@ -93,6 +112,8 @@ python -m pip install -r requirements-test.txt
 ```
 
 ```powershell
+New-Item -ItemType Directory -Force artifacts | Out-Null
+python -m pytest -v --junitxml=artifacts/pytest-v1.2.0.xml
 python tests/test_rule_regressions.py
 ```
 
@@ -124,8 +145,8 @@ exhaustive Rule 9/10 evaluation for flight moves, additions, and removals:
 
 ```powershell
 python -m pytest -q tests/test_dependency_engine.py tests/test_dependency_coverage.py tests/test_dependency_metadata_consistency.py tests/test_compound_change_study.py tests/test_mep_illustrative.py
-python src/run_dependency_study.py --unrelated-counts 20 100 500 --out data/results/dependency_study.json
-python src/run_compound_change_study.py --unrelated-counts 20 100 500 --out data/results/compound_change_study.json
+python src/run_dependency_study.py --unrelated-counts 20 100 500 --out artifacts/dependency_study.json
+python src/run_compound_change_study.py --unrelated-counts 20 100 500 --out artifacts/compound_change_study.json
 ```
 
 The Rule 9/10 experiment reports candidate-set reduction and missed transitions, not runtime speedup. A separate 11-edit graph regression exercises all 14 active rules and checks that all 21 observed SPARQL status transitions are selected. A further compound-change study applies five multi-component patterns (flight move with dimension edits; flight addition; flight removal; railing-role reclassification; and a coordinated multi-component proposal) at three background graph sizes. Across 15 graph-size runs, the selector captured 186 required rule-instance changes with zero missed required changes; aggregate candidate-set reduction was 99.18% against 28,449 exhaustive eligible pairs. These are synthetic RDF graph results, not 15 IFC projects, not IFC parsing tests, and not runtime speedups. The regression tests also parse the active SPARQL query strings and check that their graph predicates are covered by the corresponding ontology dependency declarations. Scope and limitations are documented in `docs/DEPENDENCY_SELECTION.md`.
@@ -143,7 +164,7 @@ A separate baseline diagnostic of 2026-11-24 UTC is deposited at
 
 ### Source-aware regulatory applicability (Major Comment 2)
 
-The supplied INSO 2021 source was audited against the 14 formalized rules. The
+The supplied INSO 2021 draft source (issued standard number unconfirmed) was audited against the 14 formalized rules. The
 new `src/regulatory_applicability.py` module provides a conservative, separate
 applicability gate and source-aware evaluator. It treats Rule 3 as a definition
 classifier, Rule 5 as advisory design guidance, and Rules 6-8 as spiral/single-
@@ -169,7 +190,7 @@ automatically infer that context from IFC yet.
 
 ### Controlled semantic-graph scalability study (Major Comment 4)
 
-The primary benchmark is the author-executed Windows run of 2026-11-30 (Python 3.11.1, RDFLib 7.6.0, pySHACL 0.40.2), with 49–2,000 flights and 4/8/14 existing rules. At 2,000 flights and 14 rules the median full/selective ratios were 2.94× (SPARQL) and 28.92× (SHACL). All 15 configurations reported no missed required SPARQL-reference changes and both SHACL parity checks. These are synthetic RDF validation-stage measurements, not end-to-end IFC results. The legacy 72-case comparator repair reproduced every archived non-timing case field. The production selector and SHACL implementation are unchanged.
+The primary benchmark is the author-executed Windows run of 2026-11-30 (Python 3.11.1, RDFLib 7.6.0, pySHACL 0.40.2), with 49–2,000 flights and 4/8/14 existing rules. At 2,000 flights and 14 rules the median full/selective ratios were 2.94× (SPARQL) and 28.92× (SHACL). All 15 configurations reported no missed required SPARQL-reference changes and both SHACL parity checks. These are synthetic RDF validation-stage measurements, not end-to-end IFC results. The legacy 72-case comparator repair reproduced every archived non-timing case field. The rc4 timing record is retained as historical evidence; later dependency metadata corrections are not retroactively included in those timings.
 
 See `docs/WINDOWS_VALIDATION_2026-11-30.md` for protocol, exact commands, limitations and provenance. Primary raw data are in `data/results/windows_2026-11-30/`. The original `scalability_study.json/.csv`, `scalability_rule_sensitivity.json/.csv` and preliminary figure are retained as historical Linux SPARQL-only pilot evidence and must not be pooled with Windows timings. `docs/MAJOR_COMMENT_4_SCALABILITY_STUDY.md` describes that earlier pilot.
 
@@ -198,23 +219,44 @@ For optional GUI visualization, install `matplotlib`, `numpy`, and `networkx` in
   providing end-to-end reproduction of that experiment.
 - Rule 13 uses a dedicated `LandingHandrail` target and `hasLandingHandrailHeight` measurement, not generic railing height.
 - Rules 16–18 are illustrative Python-based MEP checks outside the 14-rule semantic experiment. Visualizations are schematic, not to scale; they do not establish geometric clearance or regulatory compliance.
-- The historical M050 GUI comparator reported an extra Rule 1 change relative to aggregate rule statuses. The original outcome is retained; rc7 investigates masked component-level transitions.
+- The historical M050 GUI comparator reported an extra Rule 1 change relative to aggregate rule statuses. The original outcome is retained; the component-level study explains the masked FAIL-to-insufficient-information transition without changing the historical aggregate result.
 - The source-aware audit now distinguishes definitions, mandatory requirements, advisory guidance, and conditional exceptions. The new gate is not yet integrated into IFC extraction/GUI execution; actual regulatory applicability still requires project context and qualified review.
 - The 72-case fixture leaves stair predefined types unset and does not encode landing feasibility, so its Rule 5-8 mutations remain formula-level tests only.
 - The strict unit diagnostic detected the mixed physical-unit issue in the external model; authoritative physical measurements are still unresolved.
 - `stair_mep_illustrative_pass.ifc` is an **illustrative fixture** whose compliance
   status has not been independently certified; in the latest baseline diagnostic it fails core Rules 1, 2, 3, 5 and 11. Its filename is not a regulatory endorsement.
 
+### Additional v1.2.0 research pathways
+
+The profile-aware, strict-unit and component-report pathways are separate research
+implementations, not a fully integrated regulatory-certified GUI. See the detailed
+commands and constraints in the corresponding Major Comment 5–7 documents.
+
+For the component-level reconstruction experiment:
+
+```powershell
+python src/run_component_transition_study.py --cases M050 --out artifacts/component_m050.json
+python src/run_component_transition_study.py --cases all --out artifacts/component_72.json
+```
+
+Author-reported Windows results: 96/96 regression tests, 84/84 required
+component-level transitions, zero misses, 72/72 full-report reconstruction
+agreement for both engines. Later original XML/JSON/CSV records have not all been
+archived. The original rc4 Windows data are included. Independent regulatory
+assessment was not performed. Reproduce into a separate output directory rather
+than overwriting archived results.
+
 ## Licensing and citation
 
 Software and ontology: **MIT**. Original synthetic IFC fixtures, mutation definitions,
 recorded results and documentation: **CC BY 4.0**. See `LICENSES.md`.
 
-The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is retained for provenance; it does not contain this corrected version. Use `CITATION.cff` for source metadata. Cite v1.1.0 using its published DOI only for the historical version. For v1.2.0, use its own verified release and version-specific DOI once available.
+The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is retained for provenance; it does not contain this corrected version. Use `CITATION.cff` for source metadata. Cite v1.1.0 using its published DOI only for the historical version. For v1.2.0, use the author-supplied archive DOI [10.5281/zenodo.24709093](https://doi.org/10.5281/zenodo.24709093), subject to confirming the Zenodo record and its contents.
 
 ## Release status
 
-- Corrected v1.1.0 is published at https://doi.org/10.5281/zenodo.24518101; the v1.2.0 package is prepared for release from the rc7 implementation.
+- v1.2.0 is published on GitHub (tag `v1.2.0`, commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`). Its author-supplied Zenodo DOI is https://doi.org/10.5281/zenodo.24709093; external verification is pending.
+- Corrected v1.1.0 is preserved at https://doi.org/10.5281/zenodo.24518101; the old DOI does not identify v1.2.0.
 - The corrected 72-case results were recorded on 2026-11-22 UTC. Subsequent baseline and MEP/Rule 13 regression checks were author-executed; the author-executed 2026-11-30 verification reproduced all 72 archived non-timing outcomes.
 - The externally supplied model is excluded. Preserve existing licenses and fixture bytes.
 - Verify the release file manifest, tag, archive metadata and version-specific DOI before manuscript submission.
@@ -224,7 +266,7 @@ The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is reta
 
 The rc4 extension added ontology-declared dependencies for Rules 1-14, a graph-delta selector, and a separate structural-change experiment. Rule 15 is prototype-only. See `docs/DEPENDENCY_SELECTION.md`. The extension is not part of the previously deposited v1.1.0 archive. The rc4 snapshot is retained for benchmark provenance. The pinned Windows regression and benchmark reports are included; regulatory adjudication remains pending.
 
-## rc5 candidate — explicit regulatory profile selection (Major Comment 5)
+## Historical rc5 development stage — explicit regulatory profile selection (Major Comment 5)
 
 The validated rc4 numerical experiment and Windows output files are retained unchanged.
 The new, separate RDF-linked Python profile-aware evaluator is in `src/profile_check.py`.
@@ -233,10 +275,10 @@ commands, observed targeted tests and important scope limitations. The profile-a
 path is not the existing GUI or SHACL benchmark and is not an expert-certified legal check.
 The author reported 28/28 targeted and 53/53 complete pytest tests passing on Windows (2026-11-30, Python 3.11.1). The console record was supplied; the XML should be preserved locally. No separate DOI was assigned to rc5.
 
-## rc6 candidate — strict IFC dimensional normalization (Major Comment 6)
+## Historical rc6 development stage — strict IFC dimensional normalization (Major Comment 6)
 
 `src/ifc_unit_check.py` is a separate read-only IFC-to-RDF formula diagnostic that preserves measurement provenance and withholds unresolved/conflicting inputs. The 14 new synthetic IFC fixtures under `data/unit_demo/` exercise declared unit conversion, explicit overrides and deliberately inconsistent or missing data. See `docs/MAJOR_COMMENT_6_IFC_UNITS.md` for Windows commands and scope. The author reported 29/29 targeted and 82/82 complete Windows tests after correcting three synthetic fixtures, plus parity on all 14 fixtures and the private-model audit. Historical extraction, GUI, formulas and benchmark artifacts are retained.
 
-## rc7 candidate — component-level state comparison (Major Comment 7)
+## Historical rc7 development stage — component-level state comparison (Major Comment 7)
 
 See `docs/MAJOR_COMMENT_7_COMPONENT_TRANSITIONS.md`. The new runner evaluates full and selective component-level state maps and tests complete report reconstruction; IFC identity uses GlobalId. Rule 9 metadata now includes `hasFlight`; the old TBox is preserved for historical replay. The author reported 14/14 targeted and 96/96 complete pytest tests passing in the pinned Windows environment, plus 72/72 component-level IFC experiments with 84 required transitions, zero misses and full SPARQL/SHACL reconstruction agreement. M050 contains one masked FAIL-to-insufficient-information transition. These are console-confirmed results; original XML/JSON/CSV records have not yet been incorporated. The profile, strict unit and component-report paths remain separate research implementations.

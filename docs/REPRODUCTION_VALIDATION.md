@@ -1,5 +1,7 @@
 # Reproduction validation — corrected 72-case synthetic IFC mutation study
 
+> **Release context (1 December 2026):** The Windows validation described in the later status note supersedes pre-run requirements below: rc4 original records are archived; rc7 author-reported 96/96 tests and 72/72 component cases passed. The pinned Windows commands remain reproduction instructions, not a request to repeat the published timing experiment. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
+
 **Recorded run:** 2026-11-22 (UTC)
 **Scope:** Controlled synthetic IFC4 fixture mutations; not independent regulatory certification or reproduction of the nonpublic large-model experiments.
 

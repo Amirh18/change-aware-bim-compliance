@@ -1,5 +1,7 @@
 ﻿# v1.1.0 — Corrected Research Release
 
+> **Release context (1 December 2026):** The current GitHub release is v1.2.0; author-supplied archive DOI https://doi.org/10.5281/zenodo.24709093 (external verification pending). Historical v1.1.0 was published at https://doi.org/10.5281/zenodo.24518101. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
+
 This release supersedes the original v1.0.0 research implementation for the corrected synthetic mutation experiment. The previously published archival snapshot remains unchanged (https://zenodo.org/records/24406900).
 
 ## Changes

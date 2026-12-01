@@ -1,5 +1,7 @@
 # Major Comment 7 — Component-level state transitions (rc7 candidate)
 
+> **Release context (1 December 2026):** This records the historical rc7 implementation and protocol now included in v1.2.0. The final Windows update at the end of this file supersedes earlier pending-result statements (14/14 targeted, 96/96 full, 72/72 cases, 84/84 required changes, zero misses). See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
+
 ## Reviewer concern and response strategy
 
 Model-level rule aggregation can hide a change on an individual component. The archived Windows M050 result reports aggregate changes for Rules 3, 5 and 10; the historical GUI comparator also reports Rule 1. Rule 1 is FAIL in both aggregate snapshots. Do not equate aggregate FAIL-to-FAIL with identical component states, or label disappearance of an evaluable failure as physical correction. The historical comparator's extra Rule 1 outcome is retained in its archived record.

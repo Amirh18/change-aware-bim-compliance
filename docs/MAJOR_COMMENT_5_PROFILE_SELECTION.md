@@ -1,5 +1,7 @@
 # Major Comment 5 — Explicit profile selection (rc5 candidate)
 
+> **Release context (1 December 2026):** This is a historical rc5 implementation record. The profile pathway is included in v1.2.0; author-reported Windows tests passed 28/28 targeted and 53/53 total. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
+
 ## Reviewer concern and response approach
 
 The formula benchmark previously evaluated all 14 expressions even when the project jurisdiction or stair configuration was not established. We retain this experiment as a computational implementation-consistency test and introduce a separate, executable profile-aware pathway. No original benchmark rule, ontology dependency, SHACL shape, IFC fixture, repaired mutation runner, or recorded timing sample was changed.
