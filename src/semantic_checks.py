@@ -46,6 +46,19 @@ def has_numeric_value(graph, node, property_name):
     return False
 
 
+def _flight_membership_is_consistent(graph, stair):
+    """Check that materialized hasFlight links match canonical isPartOf links."""
+    flights_by_parent = {
+        child for child in graph.subjects(STAIR.isPartOf, stair)
+        if (child, RDF.type, STAIR.StairFlight) in graph
+    }
+    reverse_flights = {
+        child for child in graph.objects(stair, STAIR.hasFlight)
+        if (child, RDF.type, STAIR.StairFlight) in graph
+    }
+    return flights_by_parent == reverse_flights
+
+
 def classify_rule_contexts(graph, number, target_class):
     """Return eligible, incomplete, and not-applicable nodes for one rule.
 
@@ -63,14 +76,18 @@ def classify_rule_contexts(graph, number, target_class):
         if number in (9, 10):
             parents = {p for p in graph.objects(node, STAIR.isPartOf)
                        if (p, RDF.type, STAIR.Stair) in graph}
-            if not parents:
-                missing.add(node)  # Cannot establish single-vs-multi-flight context
+            if len(parents) != 1:
+                missing.add(node)  # Missing or ambiguous parent-stair context
                 unknown_context.add(node)
                 continue
-            sibling_counts = [len(set(graph.subjects(STAIR.isPartOf, p))
-                                  & set(graph.subjects(RDF.type, STAIR.StairFlight)))
-                              for p in parents]
-            if (number == 9 and not any(c == 1 for c in sibling_counts)) or (number == 10 and not any(c > 1 for c in sibling_counts)):
+            parent = next(iter(parents))
+            if not _flight_membership_is_consistent(graph, parent):
+                missing.add(node)  # Reverse hasFlight materialization is inconsistent
+                unknown_context.add(node)
+                continue
+            sibling_count = len({child for child in graph.subjects(STAIR.isPartOf, parent)
+                                 if (child, RDF.type, STAIR.StairFlight) in graph})
+            if (number == 9 and sibling_count != 1) or (number == 10 and sibling_count <= 1):
                 not_applicable.add(node)
                 continue
         if not all(has_numeric_value(graph, node, prop) for prop in REQUIRED[number]):

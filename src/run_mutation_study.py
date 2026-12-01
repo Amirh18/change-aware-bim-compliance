@@ -391,7 +391,12 @@ def main():
                     raise RuntimeError(f'Modified IFC target {comp_key} is missing from extraction; candidates: '+str([k for k in components if k[0]==target_type]))
                 analyzer=ui.ChangeImpactAnalyzer()
                 analyzer.set_component_data(components,ontology)
-                reported=analyzer.find_impact(comp_key,spec['property'],spec['new_value'])
+                # Preserve the recorded v1.1.0 72-case GUI comparator. The ontology-driven
+                # selector is evaluated separately in run_dependency_study.py and
+                # in the current GUI's public find_impact() method.
+                # Restore the v1.1.0 parameter map for this historical comparator only.
+                analyzer.dep_graph = {'h': [(1, 'flight'), (3, 'flight'), (5, 'flight'), (9, 'flight'), (10, 'flight'), (17, 'flight'), (18, 'flight')], 'g': [(1, 'flight'), (2, 'flight'), (3, 'flight'), (5, 'flight'), (17, 'flight'), (18, 'flight')], 'r': [(4, 'flight')], 'number of risers': [(6, 'flight'), (7, 'flight'), (8, 'flight'), (9, 'flight'), (10, 'flight'), (16, 'flight'), (17, 'flight')], 'climb height': [(9, 'flight'), (10, 'flight'), (17, 'flight')], 'height h': [(11, 'railing'), (12, 'railing'), (14, 'railing'), (16, 'railing')], 'landing handrail height': [(13, 'railing')], 'fire_hose_height': [(16, 'hose')], 'cabinet_depth': [(17, 'cabinet')], 'outlet_height': [(18, 'outlet')], 'guardrail_height': [(16, 'railing')]}
+                reported=analyzer._find_impact_legacy(comp_key,spec['property'],spec['new_value'])
                 analyzed_changed={r['rule_id'] for r in reported if r['rule_id']<=14}
                 if not args.no_shacl:
                     _,shacl0,_=ui.evaluate_rules_via_shacl(graph0)

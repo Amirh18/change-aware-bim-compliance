@@ -1,0 +1,58 @@
+{
+  "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+  "jurisdiction": "Iran (synthetic scenario)",
+  "selection_basis": "Illustrative assumed petroleum-access scope; not evidence of actual legal adoption.",
+  "targets": {
+    "urn:demo:flight": {
+      "access_use": "PETROLEUM_ACCESS",
+      "scope_basis": "Synthetic fixed petroleum access stair",
+      "context": {
+        "stair_configuration": "STRAIGHT",
+        "flight_configuration": "STRAIGHT",
+        "configuration_basis": "Synthetic straight stair by construction"
+      },
+      "measurement_bindings": {
+        "rise_mm": {
+          "predicate": "hasRiserHeight",
+          "unit": "mm",
+          "basis": "Synthetic verified rise"
+        },
+        "going_mm": {
+          "predicate": "hasTreadLength",
+          "unit": "mm",
+          "basis": "Synthetic going already excludes overlap; not a raw IFC tread-depth mapping"
+        },
+        "number_of_risers": {
+          "predicate": "hasNumberOfRisers",
+          "unit": "count",
+          "basis": "Synthetic integer count"
+        },
+        "nosing_overlap_mm": {
+          "predicate": "hasNosingLength",
+          "unit": "mm",
+          "basis": "Synthetic overlap"
+        }
+      },
+      "measurements": {
+        "climb_height_mm": 2800
+      },
+      "measurement_basis": {
+        "climb_height_mm": "Synthetic baseline 16 uniform rises"
+      }
+    },
+    "urn:demo:handrail": {
+      "access_use": "PETROLEUM_ACCESS",
+      "scope_basis": "Synthetic stair handrail",
+      "context": {
+        "handrail_height_datum": "STAIR_NOSING"
+      },
+      "measurement_bindings": {
+        "stair_handrail_height_mm": {
+          "predicate": "hasHandrailHeight",
+          "unit": "mm",
+          "basis": "Synthetic measured vertical height"
+        }
+      }
+    }
+  }
+}

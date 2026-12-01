@@ -6,6 +6,7 @@ import subprocess
 import importlib
 import webbrowser
 import tempfile
+from copy import deepcopy
 from datetime import datetime
 from collections import defaultdict
 import tkinter as tk
@@ -437,18 +438,19 @@ def mep_guardrail_height(comp_data):
 
 class ChangeImpactAnalyzer:
     def __init__(self):
+        # Legacy dependency map is retained only for illustrative Python MEP
+        # checks (Rules 16-18). Core semantic Rules 1-14 are selected from
+        # ontology-declared dependencies by dependency_engine.py.
         self.dep_graph = {
-            "h": [(1, "flight"), (3, "flight"), (5, "flight"), (9, "flight"), (10, "flight"), (17, "flight"), (18, "flight")],
-            "g": [(1, "flight"), (2, "flight"), (3, "flight"), (5, "flight"), (17, "flight"), (18, "flight")],
-            "r": [(4, "flight")],
-            "number of risers": [(6, "flight"), (7, "flight"), (8, "flight"), (9, "flight"), (10, "flight"), (16, "flight"), (17, "flight")],
-            "climb height": [(9, "flight"), (10, "flight"), (17, "flight")],
-            "height h": [(11, "railing"), (12, "railing"), (14, "railing"), (16, "railing")],
-            "landing handrail height": [(13, "railing")],
+            "h": [(17, "flight"), (18, "flight")],
+            "g": [(17, "flight"), (18, "flight")],
+            "number of risers": [(16, "hose"), (17, "flight")],
+            "climb height": [(17, "cabinet")],
+            "height h": [(16, "railing")],
             "fire_hose_height": [(16, "hose")],
             "cabinet_depth": [(17, "cabinet")],
             "outlet_height": [(18, "outlet")],
-            "guardrail_height": [(16, "railing")]
+            "guardrail_height": [(16, "railing")],
         }
         self.component_data = {}
 
@@ -554,7 +556,170 @@ class ChangeImpactAnalyzer:
                 return "N/A"
             return "FAIL" if 600 <= outlet_h <= 1200 and (h > 190 or g < 240) else "PASS"
 
+    def _build_component_graph(self, component_data):
+        """Build the semantic graph for one immutable component-data state."""
+        from rdf_mapper import populate_rdf_graph
+        return populate_rdf_graph(
+            component_data,
+            ontology_relations=self.relations or [],
+        )
+
+    @staticmethod
+    def _component_uri_maps(component_data):
+        """Map component keys to their class-aware RDF individual URIs."""
+        from rdf_mapper import get_individual_uri, extract_railing_classification
+        key_to_uri = {}
+        uri_to_key = {}
+        for key, data in component_data.items():
+            comp_type, entity_id = key
+            railing_class = (
+                extract_railing_classification(data)
+                if comp_type == "IfcRailing" else None
+            )
+            uri = get_individual_uri(comp_type, entity_id, railing_class)
+            key_to_uri[key] = uri
+            uri_to_key[uri] = key
+        return key_to_uri, uri_to_key
+
+    def _evaluate_semantic_instance(self, graph, rule_id, focus_uri, component):
+        """Evaluate one rule against one component and its graph context."""
+        from dependency_engine import rule_instance_applicable
+
+        applicable = rule_instance_applicable(graph, rule_id, focus_uri)
+        if applicable is False or applicable is None:
+            return "N/A"
+
+        params = dict(component or {})
+        if rule_id in (9, 10):
+            h = params.get("h")
+            n = params.get("number of risers")
+            params["climb height"] = (
+                float(h) * float(n) if h is not None and n is not None else None
+            )
+        elif rule_id == 11:
+            params["height h"] = (
+                params.get("guardrail height")
+                if params.get("guardrail height") is not None
+                else params.get("height h")
+            )
+        elif rule_id in (12, 14):
+            params["height h"] = (
+                params.get("stair handrail height")
+                if params.get("stair handrail height") is not None
+                else params.get("height h")
+            )
+
+        return self.evaluate_rule(rule_id, params)
+
+    def find_impact_between_graphs(
+        self, before_graph, after_graph,
+        before_component_data=None, after_component_data=None
+    ):
+        """Return changed rule outcomes for ontology-selected rule instances.
+
+        This method also supports structural IFC edits (e.g., moving a flight
+        between stairs) that cannot be represented as a single property edit.
+        """
+        from dependency_engine import select_affected_rule_instances
+
+        before_data = before_component_data if before_component_data is not None else self.component_data
+        after_data = after_component_data if after_component_data is not None else self.component_data
+        before_key_to_uri, before_uri_to_key = self._component_uri_maps(before_data)
+        after_key_to_uri, after_uri_to_key = self._component_uri_maps(after_data)
+
+        selected = select_affected_rule_instances(before_graph, after_graph)
+        impacts_by_key = {}
+
+        for candidate in selected:
+            key = before_uri_to_key.get(candidate.focus_node) or after_uri_to_key.get(candidate.focus_node)
+            if key is None:
+                continue
+
+            old_uri = before_key_to_uri.get(key)
+            new_uri = after_key_to_uri.get(key)
+            if old_uri is None and new_uri is None:
+                continue
+
+            old_component = before_data.get(key, {})
+            new_component = after_data.get(key, {})
+            old_status = (
+                self._evaluate_semantic_instance(before_graph, candidate.rule_id, old_uri, old_component)
+                if old_uri is not None else "N/A"
+            )
+            new_status = (
+                self._evaluate_semantic_instance(after_graph, candidate.rule_id, new_uri, new_component)
+                if new_uri is not None else "N/A"
+            )
+            if old_status == new_status:
+                continue
+
+            result_key = (candidate.rule_id, key)
+            reason = (
+                "Ontology-driven dependency selection: "
+                + "; ".join(candidate.reasons)
+            )
+            record = {
+                "component_key": key,
+                "component_name": new_component.get("name", old_component.get("name", "?")),
+                "component_metadata": new_component.get("metadata", old_component.get("metadata", "")),
+                "rule_id": candidate.rule_id,
+                "old_status": old_status,
+                "new_status": new_status,
+                "reason": reason,
+            }
+            # Reclassification can change the RDF individual URI and produce
+            # more than one delta candidate for the same IFC component/rule.
+            impacts_by_key[result_key] = record
+
+        return [
+            impacts_by_key[k]
+            for k in sorted(impacts_by_key, key=lambda x: (x[0], str(x[1])))
+        ]
+
     def find_impact(self, comp_key, param_name, new_value):
+        """Run ontology-driven selection for Rules 1-14 and legacy MEP checks.
+
+        The RDF graphs are reconstructed from immutable baseline/proposal
+        component-data copies. Rules 16-18 remain explicitly separate because
+        they are illustrative Python checks, not part of the 14-rule semantic
+        SPARQL/SHACL experiment.
+        """
+        if comp_key not in self.component_data:
+            return []
+
+        before_data = deepcopy(self.component_data)
+        after_data = deepcopy(self.component_data)
+        new_params = after_data[comp_key]
+        new_params[param_name] = new_value
+
+        if new_params.get("type") == "IfcStairFlight" and param_name in ("h", "number of risers"):
+            h = new_params.get("h")
+            n = new_params.get("number of risers")
+            new_params["climb height"] = (
+                float(h) * float(n) if h is not None and n is not None else None
+            )
+
+        before_graph = self._build_component_graph(before_data)
+        after_graph = self._build_component_graph(after_data)
+        semantic_impacts = self.find_impact_between_graphs(
+            before_graph, after_graph, before_data, after_data
+        )
+
+        # Preserve the existing illustrative MEP pathway, but do not use its
+        # hard-coded parameter map for the 14 core semantic rules.
+        mep_impacts = [
+            item for item in self._find_impact_legacy(comp_key, param_name, new_value)
+            if item.get("rule_id") in (16, 17, 18)
+        ]
+        return semantic_impacts + mep_impacts
+
+    def _find_impact_legacy(self, comp_key, param_name, new_value):
+        """Legacy parameter-map analyzer retained for historical experiment reproduction.
+
+        The current GUI calls this method only for illustrative MEP Rules 16-18;
+        the 72-case reproduction runner calls it explicitly to preserve the
+        recorded v1.1.0 GUI comparator rather than silently changing its results.
+        """
         if comp_key not in self.component_data:
             return []
         comp = self.component_data[comp_key]

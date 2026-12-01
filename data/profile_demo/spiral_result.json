@@ -1,0 +1,132 @@
+{
+  "mode": "PROVISIONAL_PROFILE_AWARE_PYTHON_EVALUATION",
+  "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+  "jurisdiction": "Iran (synthetic scenario)",
+  "selection_basis": "Illustrative assumed petroleum-access scope; not evidence of actual legal adoption.",
+  "coverage": "PARTIAL_IMPLEMENTED_RULES_ONLY",
+  "source_status": "DRAFT_SOURCE_NOT_CONFIRMED_ISSUED",
+  "unclassified_railing_nodes": [],
+  "status_counts": {
+    "ADVISORY_REVIEW_REQUIRED": 1,
+    "CLASSIFIED_AS_STAIR": 1,
+    "INSUFFICIENT_INFORMATION": 5,
+    "NOT_APPLICABLE": 2,
+    "PASS": 3
+  },
+  "rows": [
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 1,
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "status": "INSUFFICIENT_INFORMATION",
+      "reason": "Potential general/spiral provision overlap needs an explicit source interpretation."
+    },
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 2,
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "status": "INSUFFICIENT_INFORMATION",
+      "reason": "Potential general/spiral provision overlap needs an explicit source interpretation."
+    },
+    {
+      "node": "urn:demo:flight",
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "rule_id": 3,
+      "source": "INSO 2021 \u00a73-14; ISO 14122-1 \u00a73.3/Fig. 3",
+      "nature": "definition_classifier",
+      "applicability": "APPLICABLE",
+      "reason": "This is a definition/classifier, not an independent compliance PASS/FAIL rule.",
+      "status": "CLASSIFIED_AS_STAIR",
+      "pitch_degrees": 32.005383208083494
+    },
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 4,
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "status": "INSUFFICIENT_INFORMATION",
+      "reason": "Potential general/spiral provision overlap needs an explicit source interpretation."
+    },
+    {
+      "node": "urn:demo:flight",
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "rule_id": 5,
+      "source": "INSO 2021 \u00a77-1-3; Table 3; Fig. 15",
+      "nature": "advisory_design_guidance",
+      "applicability": "APPLICABLE",
+      "reason": "Do not report PASS/FAIL. Review the category-specific rise/going limits in INSO Table 3 and Fig. 15; 480\u2013800 mm is a recommendation aid, not a standalone mandatory limit.",
+      "status": "ADVISORY_REVIEW_REQUIRED",
+      "screen_value_mm": 630.0,
+      "within_480_800": true,
+      "stair_use_category": "PRIVATE"
+    },
+    {
+      "node": "urn:demo:flight",
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "rule_id": 6,
+      "source": "INSO 2021 \u00a77-1-2",
+      "nature": "mandatory_conditional",
+      "applicability": "APPLICABLE",
+      "reason": "INSO \u00a77-1-2: at least three risers in a single-flight spiral stair.",
+      "status": "PASS",
+      "number_of_risers": 16
+    },
+    {
+      "node": "urn:demo:flight",
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "rule_id": 7,
+      "source": "INSO 2021 \u00a77-1-2",
+      "nature": "mandatory_conditional_default",
+      "applicability": "APPLICABLE",
+      "reason": "Default 16-riser limit is met; the exception is not invoked.",
+      "status": "PASS",
+      "number_of_risers": 16
+    },
+    {
+      "node": "urn:demo:flight",
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "rule_id": 8,
+      "source": "INSO 2021 \u00a77-1-2",
+      "nature": "mandatory_conditional_exception",
+      "applicability": "APPLICABLE",
+      "reason": "The 22-riser exception is not invoked when n \u226416.",
+      "status": "NOT_APPLICABLE",
+      "number_of_risers": 16
+    },
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 9,
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "status": "INSUFFICIENT_INFORMATION",
+      "reason": "Potential general/spiral provision overlap needs an explicit source interpretation."
+    },
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 10,
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "status": "INSUFFICIENT_INFORMATION",
+      "reason": "Potential general/spiral provision overlap needs an explicit source interpretation."
+    },
+    {
+      "node": "urn:demo:handrail",
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "rule_id": 12,
+      "source": "INSO 2021 \u00a78-2-4; ISO 14122-3 \u00a77.2.1.4",
+      "nature": "mandatory_numeric",
+      "applicability": "APPLICABLE",
+      "reason": "INSO \u00a78-2-4 / ISO \u00a77.2.1.4: 900\u20131000 mm above stair nosings.",
+      "status": "PASS",
+      "handrail_height_mm": 950.0
+    },
+    {
+      "node": "urn:demo:handrail",
+      "rule_id": 14,
+      "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+      "status": "NOT_APPLICABLE",
+      "reason": "Rule not in the implemented subset of the selected profile."
+    }
+  ],
+  "input_sha256": {
+    "data/profile_demo/before.ttl": "fba5f826ac5426687bcad97600d05ac90d412eba1fdf9079e8fe0426aeea57d2",
+    "data/profile_demo/spiral.json": "5b11a1cf8abdb20c36b07cf507d911c78fcb6a8ad384e67a5c7aa991bcefaf2b"
+  }
+}

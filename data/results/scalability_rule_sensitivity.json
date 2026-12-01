@@ -1,0 +1,1019 @@
+{
+  "study": "Nested rule-set-size sensitivity on synthetic semantic graphs",
+  "status": "SYNTHETIC_GRAPH_BENCHMARK_NOT_IFC_PROJECT_VALIDATION",
+  "timestamp_utc": "2026-11-29T16:32:35.458257+00:00",
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "processor": "Intel Xeon Platinum 8573C",
+    "machine": "x86_64",
+    "visible_cpu_count": 5,
+    "total_memory_gb": 5.81,
+    "rdflib": "7.5.0",
+    "pyshacl": null,
+    "requested_engine": "sparql",
+    "effective_engine": "sparql",
+    "repetitions": 3,
+    "available_active_rules": 14,
+    "rule_count_sensitivity_levels": [
+      4,
+      8,
+      14
+    ]
+  },
+  "design": {
+    "scale_axis": "nested subsets of the 14 existing production rules, tested at 49, 500, and 2,000 flight targets",
+    "rule_subsets": {
+      "4": [
+        1,
+        2,
+        11,
+        13
+      ],
+      "8": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ],
+      "14": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "rule_subset_note": "The subsets are representative and nested: the 4-rule subset includes two flight and two railing rules; the 8-rule subset adds two flight and two railing rules; the 14-rule subset includes the complete production set. No new rule expressions were invented.",
+    "edit": "one focal flight receives simultaneous riser-height, tread-length, riser-count, and derived climb-height edits",
+    "full_path": "all selected production SPARQL queries over the proposal graph",
+    "selective_path": "ontology-declared affected rule-instance selection, including graph-delta work, followed by VALUES-restricted queries",
+    "candidate_reduction_denominator": "all target-rule pairs enumerated in the exhaustive status map for the selected rule subset",
+    "timing_boundary": "prebuilt baseline/proposal RDF graphs; full query timing includes the selected query subset; selective pipeline timing includes dependency selection and restricted queries; IFC parsing, RDF construction, SHACL, GUI, and report generation are excluded"
+  },
+  "results": [
+    {
+      "requested_flights": 49,
+      "active_rule_count": 4,
+      "active_rule_ids": [
+        1,
+        2,
+        11,
+        13
+      ],
+      "graph": {
+        "rdf_triples": 1205,
+        "rdf_ntriples_serialized_bytes": 182583,
+        "graph_build_seconds_excluded_from_validation_timing": 0.057015652000700356,
+        "flights": 49,
+        "stairs": 17,
+        "railings": 59,
+        "storeys": 26
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 137,
+        "required_changed_pairs": 1,
+        "selected_candidates": 2,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 98.54014598540147,
+        "selector_timing": {
+          "median_seconds": 0.01468092300092394,
+          "mean_seconds": 0.014419715333739683,
+          "stdev_seconds": 0.00047699805851858024,
+          "min_seconds": 0.013869164999050554,
+          "max_seconds": 0.014709058001244557,
+          "samples_seconds": [
+            0.01468092300092394,
+            0.013869164999050554,
+            0.014709058001244557
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.029626774001371814,
+          "mean_seconds": 0.029432273333441117,
+          "stdev_seconds": 0.00035749861697731016,
+          "min_seconds": 0.029019693998634466,
+          "max_seconds": 0.02965035200031707,
+          "samples_seconds": [
+            0.02965035200031707,
+            0.029019693998634466,
+            0.029626774001371814
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.01302473899886536,
+          "mean_seconds": 0.016842184665923316,
+          "stdev_seconds": 0.006778769209540518,
+          "min_seconds": 0.012832964999688556,
+          "max_seconds": 0.024668849999216036,
+          "samples_seconds": [
+            0.024668849999216036,
+            0.012832964999688556,
+            0.01302473899886536
+          ]
+        },
+        "speedup_full_over_selective_query_only": 2.2746539492232993,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.027394990998800495,
+          "mean_seconds": 0.027337784332606436,
+          "stdev_seconds": 0.0006500785600029974,
+          "min_seconds": 0.026660993000405142,
+          "max_seconds": 0.027957368998613674,
+          "samples_seconds": [
+            0.026660993000405142,
+            0.027957368998613674,
+            0.027394990998800495
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 1.081466827372531,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 25,
+        "selective_violation_pairs": 1
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 49,
+      "active_rule_count": 8,
+      "active_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ],
+      "graph": {
+        "rdf_triples": 1205,
+        "rdf_ntriples_serialized_bytes": 182583,
+        "graph_build_seconds_excluded_from_validation_timing": 0.022437788000388537,
+        "flights": 49,
+        "stairs": 17,
+        "railings": 59,
+        "storeys": 26
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 275,
+        "required_changed_pairs": 2,
+        "selected_candidates": 3,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.6666666666666666,
+        "candidate_set_reduction_percent": 98.9090909090909,
+        "selector_timing": {
+          "median_seconds": 0.014905576001183363,
+          "mean_seconds": 0.014761936333040163,
+          "stdev_seconds": 0.0002623863282966114,
+          "min_seconds": 0.014459091999015072,
+          "max_seconds": 0.014921140998922056,
+          "samples_seconds": [
+            0.014459091999015072,
+            0.014921140998922056,
+            0.014905576001183363
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.06237939200036635,
+          "mean_seconds": 0.06385605699991477,
+          "stdev_seconds": 0.002989105608029273,
+          "min_seconds": 0.061892658999568084,
+          "max_seconds": 0.06729611999980989,
+          "samples_seconds": [
+            0.061892658999568084,
+            0.06729611999980989,
+            0.06237939200036635
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.022590366999793332,
+          "mean_seconds": 0.02358691299984154,
+          "stdev_seconds": 0.0024007110598519518,
+          "min_seconds": 0.02184496600057173,
+          "max_seconds": 0.026325405999159557,
+          "samples_seconds": [
+            0.022590366999793332,
+            0.02184496600057173,
+            0.026325405999159557
+          ]
+        },
+        "speedup_full_over_selective_query_only": 2.7613270736565294,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.04042538800058537,
+          "mean_seconds": 0.04286851100005151,
+          "stdev_seconds": 0.008410578147813468,
+          "min_seconds": 0.03594997500113095,
+          "max_seconds": 0.052230169998438214,
+          "samples_seconds": [
+            0.04042538800058537,
+            0.03594997500113095,
+            0.052230169998438214
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 1.5430746638588375,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 52,
+        "selective_violation_pairs": 2
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 49,
+      "active_rule_count": 14,
+      "active_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "graph": {
+        "rdf_triples": 1205,
+        "rdf_ntriples_serialized_bytes": 182583,
+        "graph_build_seconds_excluded_from_validation_timing": 0.022765089999666088,
+        "flights": 49,
+        "stairs": 17,
+        "railings": 59,
+        "storeys": 26
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 569,
+        "required_changed_pairs": 4,
+        "selected_candidates": 8,
+        "missed_required_pairs": 0,
+        "extra_candidates": 4,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 98.59402460456941,
+        "selector_timing": {
+          "median_seconds": 0.015498824999667704,
+          "mean_seconds": 0.015646697665943066,
+          "stdev_seconds": 0.0005164889880449343,
+          "min_seconds": 0.015220272998703877,
+          "max_seconds": 0.016220994999457616,
+          "samples_seconds": [
+            0.015498824999667704,
+            0.016220994999457616,
+            0.015220272998703877
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.12145165699985228,
+          "mean_seconds": 0.1220128913331185,
+          "stdev_seconds": 0.002025412657317779,
+          "min_seconds": 0.1203272789989569,
+          "max_seconds": 0.12425973800054635,
+          "samples_seconds": [
+            0.12425973800054635,
+            0.1203272789989569,
+            0.12145165699985228
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.05157732299994677,
+          "mean_seconds": 0.051778288000302077,
+          "stdev_seconds": 0.0008377267111109537,
+          "min_seconds": 0.05105932200058305,
+          "max_seconds": 0.05269821900037641,
+          "samples_seconds": [
+            0.05269821900037641,
+            0.05105932200058305,
+            0.05157732299994677
+          ]
+        },
+        "speedup_full_over_selective_query_only": 2.354749140430914,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.06870946799972444,
+          "mean_seconds": 0.0690412169994185,
+          "stdev_seconds": 0.0022159779504287705,
+          "min_seconds": 0.06700981699941622,
+          "max_seconds": 0.07140436599911482,
+          "samples_seconds": [
+            0.06700981699941622,
+            0.06870946799972444,
+            0.07140436599911482
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 1.767611663072975,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 69,
+        "selective_violation_pairs": 4
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 500,
+      "active_rule_count": 4,
+      "active_rule_ids": [
+        1,
+        2,
+        11,
+        13
+      ],
+      "graph": {
+        "rdf_triples": 8530,
+        "rdf_ntriples_serialized_bytes": 1336755,
+        "graph_build_seconds_excluded_from_validation_timing": 0.17357311700106948,
+        "flights": 500,
+        "stairs": 173,
+        "railings": 602,
+        "storeys": 265
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 1401,
+        "required_changed_pairs": 1,
+        "selected_candidates": 2,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 99.85724482512491,
+        "selector_timing": {
+          "median_seconds": 0.11536014800003613,
+          "mean_seconds": 0.11654414899991632,
+          "stdev_seconds": 0.0035974729305365822,
+          "min_seconds": 0.11368790100095794,
+          "max_seconds": 0.12058439799875487,
+          "samples_seconds": [
+            0.12058439799875487,
+            0.11536014800003613,
+            0.11368790100095794
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.12433283800055506,
+          "mean_seconds": 0.12450565199954629,
+          "stdev_seconds": 0.0019476057816155082,
+          "min_seconds": 0.12265021199891635,
+          "max_seconds": 0.12653390599916747,
+          "samples_seconds": [
+            0.12265021199891635,
+            0.12653390599916747,
+            0.12433283800055506
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.012682621001658845,
+          "mean_seconds": 0.012767679001020346,
+          "stdev_seconds": 0.0002149875436641492,
+          "min_seconds": 0.01260823400116351,
+          "max_seconds": 0.013012182000238681,
+          "samples_seconds": [
+            0.012682621001658845,
+            0.01260823400116351,
+            0.013012182000238681
+          ]
+        },
+        "speedup_full_over_selective_query_only": 9.803402465806771,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.12673319799978344,
+          "mean_seconds": 0.12838859800043187,
+          "stdev_seconds": 0.002977576696977169,
+          "min_seconds": 0.12660656600019138,
+          "max_seconds": 0.13182603000132076,
+          "samples_seconds": [
+            0.13182603000132076,
+            0.12673319799978344,
+            0.12660656600019138
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 0.9810597378026199,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 248,
+        "selective_violation_pairs": 1
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 500,
+      "active_rule_count": 8,
+      "active_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ],
+      "graph": {
+        "rdf_triples": 8530,
+        "rdf_ntriples_serialized_bytes": 1336755,
+        "graph_build_seconds_excluded_from_validation_timing": 0.12762122200001613,
+        "flights": 500,
+        "stairs": 173,
+        "railings": 602,
+        "storeys": 265
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 2803,
+        "required_changed_pairs": 2,
+        "selected_candidates": 3,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.6666666666666666,
+        "candidate_set_reduction_percent": 99.89297181591152,
+        "selector_timing": {
+          "median_seconds": 0.11529586100004963,
+          "mean_seconds": 0.11551412300044224,
+          "stdev_seconds": 0.0020020201435453707,
+          "min_seconds": 0.11363017700023192,
+          "max_seconds": 0.11761633100104518,
+          "samples_seconds": [
+            0.11761633100104518,
+            0.11529586100004963,
+            0.11363017700023192
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.25594767599977786,
+          "mean_seconds": 0.25580484266720305,
+          "stdev_seconds": 0.0033043910680441244,
+          "min_seconds": 0.2524313510002685,
+          "max_seconds": 0.2590355010015628,
+          "samples_seconds": [
+            0.25594767599977786,
+            0.2524313510002685,
+            0.2590355010015628
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.022232311999687226,
+          "mean_seconds": 0.022169038333231583,
+          "stdev_seconds": 0.0006668885646236534,
+          "min_seconds": 0.021472767999512143,
+          "max_seconds": 0.02280203500049538,
+          "samples_seconds": [
+            0.022232311999687226,
+            0.021472767999512143,
+            0.02280203500049538
+          ]
+        },
+        "speedup_full_over_selective_query_only": 11.512418321737236,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.13544011999874783,
+          "mean_seconds": 0.13616778766602997,
+          "stdev_seconds": 0.003328186932286212,
+          "min_seconds": 0.13326364000022295,
+          "max_seconds": 0.1397996029991191,
+          "samples_seconds": [
+            0.1397996029991191,
+            0.13326364000022295,
+            0.13544011999874783
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 1.8897478531630372,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 507,
+        "selective_violation_pairs": 2
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 500,
+      "active_rule_count": 14,
+      "active_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "graph": {
+        "rdf_triples": 8530,
+        "rdf_ntriples_serialized_bytes": 1336755,
+        "graph_build_seconds_excluded_from_validation_timing": 0.13019741799871554,
+        "flights": 500,
+        "stairs": 173,
+        "railings": 602,
+        "storeys": 265
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 5803,
+        "required_changed_pairs": 4,
+        "selected_candidates": 8,
+        "missed_required_pairs": 0,
+        "extra_candidates": 4,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 99.86214027227295,
+        "selector_timing": {
+          "median_seconds": 0.11885737100055849,
+          "mean_seconds": 0.11976403500011656,
+          "stdev_seconds": 0.0032843651361227364,
+          "min_seconds": 0.1170282410002983,
+          "max_seconds": 0.12340649299949291,
+          "samples_seconds": [
+            0.1170282410002983,
+            0.11885737100055849,
+            0.12340649299949291
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.6390113649995328,
+          "mean_seconds": 0.6460678579993934,
+          "stdev_seconds": 0.07402175857397265,
+          "min_seconds": 0.5758270379992609,
+          "max_seconds": 0.7233651709993865,
+          "samples_seconds": [
+            0.6390113649995328,
+            0.5758270379992609,
+            0.7233651709993865
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.06765845600057219,
+          "mean_seconds": 0.0713607616671652,
+          "stdev_seconds": 0.009929094917729586,
+          "min_seconds": 0.06381475400121417,
+          "max_seconds": 0.08260907499970926,
+          "samples_seconds": [
+            0.08260907499970926,
+            0.06765845600057219,
+            0.06381475400121417
+          ]
+        },
+        "speedup_full_over_selective_query_only": 9.44466372383858,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.17170136200002162,
+          "mean_seconds": 0.1822622336664305,
+          "stdev_seconds": 0.019146236690434672,
+          "min_seconds": 0.1707221649994608,
+          "max_seconds": 0.20436317399980908,
+          "samples_seconds": [
+            0.20436317399980908,
+            0.1707221649994608,
+            0.17170136200002162
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 3.721644124170968,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 673,
+        "selective_violation_pairs": 4
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 2000,
+      "active_rule_count": 4,
+      "active_rule_ids": [
+        1,
+        2,
+        11,
+        13
+      ],
+      "graph": {
+        "rdf_triples": 32898,
+        "rdf_ntriples_serialized_bytes": 5176288,
+        "graph_build_seconds_excluded_from_validation_timing": 0.7724194420006825,
+        "flights": 2000,
+        "stairs": 694,
+        "railings": 2408,
+        "storeys": 1061
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 5605,
+        "required_changed_pairs": 1,
+        "selected_candidates": 2,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 99.96431757359501,
+        "selector_timing": {
+          "median_seconds": 0.5456561450009758,
+          "mean_seconds": 0.546369550667805,
+          "stdev_seconds": 0.0066718113202380025,
+          "min_seconds": 0.5400831100014329,
+          "max_seconds": 0.5533693970010063,
+          "samples_seconds": [
+            0.5456561450009758,
+            0.5400831100014329,
+            0.5533693970010063
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.47149525100030587,
+          "mean_seconds": 0.4793163440002293,
+          "stdev_seconds": 0.013571673727055457,
+          "min_seconds": 0.4714662269998371,
+          "max_seconds": 0.49498755400054506,
+          "samples_seconds": [
+            0.4714662269998371,
+            0.47149525100030587,
+            0.49498755400054506
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.013919873001214,
+          "mean_seconds": 0.013956353000442808,
+          "stdev_seconds": 6.685903467130892e-05,
+          "min_seconds": 0.01391566900019825,
+          "max_seconds": 0.014033516999916174,
+          "samples_seconds": [
+            0.014033516999916174,
+            0.013919873001214,
+            0.01391566900019825
+          ]
+        },
+        "speedup_full_over_selective_query_only": 33.872094304250126,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.5410639609999635,
+          "mean_seconds": 0.541602862000218,
+          "stdev_seconds": 0.001174818136372271,
+          "min_seconds": 0.5407941720004601,
+          "max_seconds": 0.5429504530002305,
+          "samples_seconds": [
+            0.5407941720004601,
+            0.5429504530002305,
+            0.5410639609999635
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 0.871422391779551,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 986,
+        "selective_violation_pairs": 1
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 2000,
+      "active_rule_count": 8,
+      "active_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        14
+      ],
+      "graph": {
+        "rdf_triples": 32898,
+        "rdf_ntriples_serialized_bytes": 5176288,
+        "graph_build_seconds_excluded_from_validation_timing": 0.6713691540007858,
+        "flights": 2000,
+        "stairs": 694,
+        "railings": 2408,
+        "storeys": 1061
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 11211,
+        "required_changed_pairs": 2,
+        "selected_candidates": 3,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.6666666666666666,
+        "candidate_set_reduction_percent": 99.97324056729997,
+        "selector_timing": {
+          "median_seconds": 0.5515279189985449,
+          "mean_seconds": 0.5643330539993864,
+          "stdev_seconds": 0.040673258892212,
+          "min_seconds": 0.5316033409999363,
+          "max_seconds": 0.609867901999678,
+          "samples_seconds": [
+            0.609867901999678,
+            0.5515279189985449,
+            0.5316033409999363
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.9847844120013178,
+          "mean_seconds": 0.9903390506672926,
+          "stdev_seconds": 0.009896428225103093,
+          "min_seconds": 0.9844677410001168,
+          "max_seconds": 1.001764999000443,
+          "samples_seconds": [
+            1.001764999000443,
+            0.9844677410001168,
+            0.9847844120013178
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.02351223699952243,
+          "mean_seconds": 0.02328005599944542,
+          "stdev_seconds": 0.0006541972111677428,
+          "min_seconds": 0.02254143599930103,
+          "max_seconds": 0.023786494999512797,
+          "samples_seconds": [
+            0.023786494999512797,
+            0.02351223699952243,
+            0.02254143599930103
+          ]
+        },
+        "speedup_full_over_selective_query_only": 41.88390972842441,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.5664613150001969,
+          "mean_seconds": 0.5733733776657269,
+          "stdev_seconds": 0.017037760020320456,
+          "min_seconds": 0.5608778319983685,
+          "max_seconds": 0.5927809859986155,
+          "samples_seconds": [
+            0.5664613150001969,
+            0.5927809859986155,
+            0.5608778319983685
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 1.7384848460498588,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 2014,
+        "selective_violation_pairs": 2
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    },
+    {
+      "requested_flights": 2000,
+      "active_rule_count": 14,
+      "active_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "graph": {
+        "rdf_triples": 32898,
+        "rdf_ntriples_serialized_bytes": 5176288,
+        "graph_build_seconds_excluded_from_validation_timing": 0.7353559260009206,
+        "flights": 2000,
+        "stairs": 694,
+        "railings": 2408,
+        "storeys": 1061
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 23211,
+        "required_changed_pairs": 4,
+        "selected_candidates": 8,
+        "missed_required_pairs": 0,
+        "extra_candidates": 4,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 99.96553358321485,
+        "selector_timing": {
+          "median_seconds": 0.5104134610010078,
+          "mean_seconds": 0.5086345716669408,
+          "stdev_seconds": 0.010843932302739797,
+          "min_seconds": 0.49701118399934785,
+          "max_seconds": 0.5184790700004669,
+          "samples_seconds": [
+            0.5184790700004669,
+            0.5104134610010078,
+            0.49701118399934785
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 2.2561411980004777,
+          "mean_seconds": 2.238198233000124,
+          "stdev_seconds": 0.03282139330896532,
+          "min_seconds": 2.200316866999856,
+          "max_seconds": 2.2581366340000386,
+          "samples_seconds": [
+            2.2561411980004777,
+            2.2581366340000386,
+            2.200316866999856
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.08212605900007475,
+          "mean_seconds": 0.08059519266619948,
+          "stdev_seconds": 0.0028495058847770927,
+          "min_seconds": 0.07730745499975455,
+          "max_seconds": 0.08235206399876915,
+          "samples_seconds": [
+            0.08235206399876915,
+            0.07730745499975455,
+            0.08212605900007475
+          ]
+        },
+        "speedup_full_over_selective_query_only": 27.47168469387316,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.7451029509993532,
+          "mean_seconds": 0.740850222999749,
+          "stdev_seconds": 0.011943881948614028,
+          "min_seconds": 0.7273619910010893,
+          "max_seconds": 0.7500857269988046,
+          "samples_seconds": [
+            0.7451029509993532,
+            0.7500857269988046,
+            0.7273619910010893
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 3.0279590155621814,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 2666,
+        "selective_violation_pairs": 4
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true
+      }
+    }
+  ],
+  "results_note": "Nine combinations were measured: three graph sizes (49, 500, 2,000 flights) by three nested rule subsets (4, 8, 14). Three timing repetitions were used for each method and combination.",
+  "limitations": [
+    "The 4- and 8-rule sets are nested representative subsets of the existing 14 rules, not independent rule libraries or newly authored constraints.",
+    "The sensitivity changes the rule subset and, consequently, the target-class mix; it is a controlled workload sensitivity rather than a universal law of rule-count scaling.",
+    "Synthetic RDF graphs are not parsed IFC projects or regulatory ground truth.",
+    "The benchmark is SPARQL-only because pySHACL was unavailable; no SHACL performance claim is made.",
+    "IFC parsing, RDF graph construction, geometry, GUI, report generation, and multi-project variation are excluded."
+  ]
+}

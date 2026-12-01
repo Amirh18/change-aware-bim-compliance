@@ -1,0 +1,347 @@
+{
+  "recheck_policy": "FULL_CONTEXTUAL_RECHECK",
+  "before": {
+    "mode": "PROVISIONAL_PROFILE_AWARE_PYTHON_EVALUATION",
+    "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+    "jurisdiction": "Iran (synthetic scenario)",
+    "selection_basis": "Illustrative assumed petroleum-access scope; not evidence of actual legal adoption.",
+    "coverage": "PARTIAL_IMPLEMENTED_RULES_ONLY",
+    "source_status": "DRAFT_SOURCE_NOT_CONFIRMED_ISSUED",
+    "unclassified_railing_nodes": [],
+    "status_counts": {
+      "CLASSIFIED_AS_STAIR": 1,
+      "NOT_APPLICABLE": 6,
+      "PASS": 5
+    },
+    "rows": [
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 1,
+        "source": "INSO 2021 \u00a76-1; ISO 14122-3 \u00a75.1",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-1 / ISO \u00a75.1: 600 \u2264 g + 2h \u2264 660 mm.",
+        "status": "PASS",
+        "value_mm": 630.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 2,
+        "source": "INSO 2021 \u00a76-2; ISO 14122-3 \u00a75.2",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-2 / ISO \u00a75.2: 210\u2013310 mm.",
+        "status": "PASS",
+        "value_mm": 280.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 3,
+        "source": "INSO 2021 \u00a73-14; ISO 14122-1 \u00a73.3/Fig. 3",
+        "nature": "definition_classifier",
+        "applicability": "APPLICABLE",
+        "reason": "This is a definition/classifier, not an independent compliance PASS/FAIL rule.",
+        "status": "CLASSIFIED_AS_STAIR",
+        "pitch_degrees": 32.005383208083494
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 4,
+        "source": "INSO 2021 \u00a76-3; ISO 14122-3 \u00a75.3",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-3 / ISO \u00a75.3: overlap \u226510 mm.",
+        "status": "PASS",
+        "value_mm": 10.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 5,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Spiral advisory provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 6,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Single-flight spiral provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 7,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Single-flight spiral provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 8,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Single-flight spiral provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 9,
+        "source": "INSO 2021 \u00a76-9; ISO 14122-3 \u00a75.9",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-9 / ISO \u00a75.9: single separate straight flight \u22644000 mm.",
+        "status": "PASS",
+        "climb_height_mm": 2800.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 10,
+        "source": "INSO 2021 \u00a76-9; ISO 14122-3 \u00a75.9",
+        "nature": "mandatory_numeric_plus_landing",
+        "applicability": "NOT_APPLICABLE",
+        "reason": "Rule 10 applies to stairs with multiple flights.",
+        "status": "NOT_APPLICABLE"
+      },
+      {
+        "node": "urn:demo:handrail",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 12,
+        "source": "INSO 2021 \u00a78-2-4; ISO 14122-3 \u00a77.2.1.4",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a78-2-4 / ISO \u00a77.2.1.4: 900\u20131000 mm above stair nosings.",
+        "status": "PASS",
+        "handrail_height_mm": 950.0
+      },
+      {
+        "node": "urn:demo:handrail",
+        "rule_id": 14,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Rule not in the implemented subset of the selected profile."
+      }
+    ]
+  },
+  "after": {
+    "mode": "PROVISIONAL_PROFILE_AWARE_PYTHON_EVALUATION",
+    "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+    "jurisdiction": "Iran (synthetic scenario)",
+    "selection_basis": "Illustrative assumed petroleum-access scope; not evidence of actual legal adoption.",
+    "coverage": "PARTIAL_IMPLEMENTED_RULES_ONLY",
+    "source_status": "DRAFT_SOURCE_NOT_CONFIRMED_ISSUED",
+    "unclassified_railing_nodes": [],
+    "status_counts": {
+      "FAIL": 2,
+      "NOT_APPLICABLE": 6,
+      "OUTSIDE_DEFINED_STAIR_PITCH": 1,
+      "PASS": 3
+    },
+    "rows": [
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 1,
+        "source": "INSO 2021 \u00a76-1; ISO 14122-3 \u00a75.1",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-1 / ISO \u00a75.1: 600 \u2264 g + 2h \u2264 660 mm.",
+        "status": "FAIL",
+        "value_mm": 842.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 2,
+        "source": "INSO 2021 \u00a76-2; ISO 14122-3 \u00a75.2",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-2 / ISO \u00a75.2: 210\u2013310 mm.",
+        "status": "PASS",
+        "value_mm": 280.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 3,
+        "source": "INSO 2021 \u00a73-14; ISO 14122-1 \u00a73.3/Fig. 3",
+        "nature": "definition_classifier",
+        "applicability": "APPLICABLE",
+        "reason": "This is a definition/classifier, not an independent compliance PASS/FAIL rule.",
+        "status": "OUTSIDE_DEFINED_STAIR_PITCH",
+        "pitch_degrees": 45.10213140611229
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 4,
+        "source": "INSO 2021 \u00a76-3; ISO 14122-3 \u00a75.3",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-3 / ISO \u00a75.3: overlap \u226510 mm.",
+        "status": "PASS",
+        "value_mm": 10.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 5,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Spiral advisory provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 6,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Single-flight spiral provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 7,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Single-flight spiral provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "rule_id": 8,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Single-flight spiral provision is outside this target context."
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 9,
+        "source": "INSO 2021 \u00a76-9; ISO 14122-3 \u00a75.9",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-9 / ISO \u00a75.9: single separate straight flight \u22644000 mm.",
+        "status": "FAIL",
+        "climb_height_mm": 4496.0
+      },
+      {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 10,
+        "source": "INSO 2021 \u00a76-9; ISO 14122-3 \u00a75.9",
+        "nature": "mandatory_numeric_plus_landing",
+        "applicability": "NOT_APPLICABLE",
+        "reason": "Rule 10 applies to stairs with multiple flights.",
+        "status": "NOT_APPLICABLE"
+      },
+      {
+        "node": "urn:demo:handrail",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 12,
+        "source": "INSO 2021 \u00a78-2-4; ISO 14122-3 \u00a77.2.1.4",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a78-2-4 / ISO \u00a77.2.1.4: 900\u20131000 mm above stair nosings.",
+        "status": "PASS",
+        "handrail_height_mm": 950.0
+      },
+      {
+        "node": "urn:demo:handrail",
+        "rule_id": 14,
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "status": "NOT_APPLICABLE",
+        "reason": "Rule not in the implemented subset of the selected profile."
+      }
+    ]
+  },
+  "changes": [
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 1,
+      "before": {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 1,
+        "source": "INSO 2021 \u00a76-1; ISO 14122-3 \u00a75.1",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-1 / ISO \u00a75.1: 600 \u2264 g + 2h \u2264 660 mm.",
+        "status": "PASS",
+        "value_mm": 630.0
+      },
+      "after": {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 1,
+        "source": "INSO 2021 \u00a76-1; ISO 14122-3 \u00a75.1",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-1 / ISO \u00a75.1: 600 \u2264 g + 2h \u2264 660 mm.",
+        "status": "FAIL",
+        "value_mm": 842.0
+      },
+      "status_changed": true
+    },
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 3,
+      "before": {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 3,
+        "source": "INSO 2021 \u00a73-14; ISO 14122-1 \u00a73.3/Fig. 3",
+        "nature": "definition_classifier",
+        "applicability": "APPLICABLE",
+        "reason": "This is a definition/classifier, not an independent compliance PASS/FAIL rule.",
+        "status": "CLASSIFIED_AS_STAIR",
+        "pitch_degrees": 32.005383208083494
+      },
+      "after": {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 3,
+        "source": "INSO 2021 \u00a73-14; ISO 14122-1 \u00a73.3/Fig. 3",
+        "nature": "definition_classifier",
+        "applicability": "APPLICABLE",
+        "reason": "This is a definition/classifier, not an independent compliance PASS/FAIL rule.",
+        "status": "OUTSIDE_DEFINED_STAIR_PITCH",
+        "pitch_degrees": 45.10213140611229
+      },
+      "status_changed": true
+    },
+    {
+      "node": "urn:demo:flight",
+      "rule_id": 9,
+      "before": {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 9,
+        "source": "INSO 2021 \u00a76-9; ISO 14122-3 \u00a75.9",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-9 / ISO \u00a75.9: single separate straight flight \u22644000 mm.",
+        "status": "PASS",
+        "climb_height_mm": 2800.0
+      },
+      "after": {
+        "node": "urn:demo:flight",
+        "profile": "INSO_DRAFT_PETROLEUM_ACCESS",
+        "rule_id": 9,
+        "source": "INSO 2021 \u00a76-9; ISO 14122-3 \u00a75.9",
+        "nature": "mandatory_numeric",
+        "applicability": "APPLICABLE",
+        "reason": "INSO \u00a76-9 / ISO \u00a75.9: single separate straight flight \u22644000 mm.",
+        "status": "FAIL",
+        "climb_height_mm": 4496.0
+      },
+      "status_changed": true
+    }
+  ],
+  "input_sha256": {
+    "data/profile_demo/before.ttl": "fba5f826ac5426687bcad97600d05ac90d412eba1fdf9079e8fe0426aeea57d2",
+    "data/profile_demo/straight_before.json": "ffc3f81a004bc7ef865d4a112b1fc54b9e4cf67bf31d8de853789ec1b7f9c3cf",
+    "data/profile_demo/after.ttl": "4b66148b2d57e96ba2c0a3422757e4970a026163263c0e8888534006573d799b",
+    "data/profile_demo/straight_after.json": "774725fba8a836794c09f8b2c11afe5f33f45f75823ea7933ecbf64a82cf5513"
+  }
+}

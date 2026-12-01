@@ -1,0 +1,65 @@
+{
+  "provenance": "Author-supplied anonymized console output, transcribed; not the original JSON file",
+  "project_factor_to_mm": "1",
+  "measurements": {
+    "height": {
+      "RESOLVED": 59
+    },
+    "landing_height": {
+      "MISSING": 59
+    },
+    "nosing": {
+      "UNRESOLVED": 49
+    },
+    "rise": {
+      "CONFLICT": 49
+    },
+    "risers": {
+      "RESOLVED": 49
+    },
+    "tread": {
+      "CONFLICT": 49
+    }
+  },
+  "304_8_ratio_hints": {
+    "rise": 49,
+    "tread": 49
+  },
+  "rule_outcomes": {
+    "1": {
+      "INSUFFICIENT_INFORMATION": 49
+    },
+    "2": {
+      "INSUFFICIENT_INFORMATION": 49
+    },
+    "3": {
+      "INSUFFICIENT_INFORMATION": 49
+    },
+    "4": {
+      "INSUFFICIENT_INFORMATION": 49
+    },
+    "5": {
+      "INSUFFICIENT_INFORMATION": 49
+    },
+    "6": {
+      "PASS": 49
+    },
+    "7": {
+      "PASS": 48,
+      "FAIL": 1
+    },
+    "8": {
+      "PASS": 48,
+      "FAIL": 1
+    },
+    "9": {
+      "INSUFFICIENT_INFORMATION": 3,
+      "NOT_APPLICABLE": 46
+    },
+    "10": {
+      "INSUFFICIENT_INFORMATION": 46,
+      "NOT_APPLICABLE": 3
+    }
+  },
+  "shacl_parity": true
+}

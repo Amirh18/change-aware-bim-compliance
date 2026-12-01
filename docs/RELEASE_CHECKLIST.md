@@ -3,14 +3,59 @@
 - [x] Inspect corrected Rule 13 protocol and recorded 72-case results.
 - [x] Author executed Rule 13 and MEP regression tests after GUI changes.
 - [x] Author executed two-fixture baseline diagnostic.
-- [x] Merge corrected implementation into main and verify archive contents and licenses.
-- [x] Run final all-case outcome verification against corrected recorded JSON (no need to overwrite historical timings).
+- [ ] Merge this update into the local repository and verify all required files and licenses.
+- [ ] Run final all-case outcome verification against corrected recorded JSON (no need to overwrite historical timings).
 - [ ] Check GUI visualization and capture final Figure 6 if used in the manuscript.
-- [x] Exclude private IFCs, credentials, backups, caches and temporary reports.
-- [x] Refresh SHA-256 manifest after final file changes.
-- [x] Commit and push corrected files; verify GitHub tree, commit and release tag.
-- [x] Create/publish new Zenodo version corresponding to v1.1.0, retaining v1.0.0.
+- [ ] Exclude private IFCs, credentials, backups, caches and temporary reports.
+- [ ] Refresh SHA-256 manifest after final file changes.
+- [ ] Commit and push corrected files; verify GitHub tree, commit and release tag.
+- [ ] Create/publish new Zenodo version corresponding to v1.1.0, retaining v1.0.0.
 - [ ] Verify archive version DOI, creators, metadata and licenses.
 - [ ] Update manuscript and supplemental material with verified archive citation.
 
-Published archive: https://doi.org/10.5281/zenodo.24518101 (v1.1.0). Archive creator metadata lists three creators; manuscript authorship is distinct and must be confirmed by the authors.
+
+## Unreleased Approach A dependency-selection extension
+
+- [x] Add ontology declarations for the 14 active rule dependencies and prototype Rule 15.
+- [x] Add RDF-delta dependency selector and integrate it into GUI impact analysis for Rules 1-14.
+- [x] Add direct-property, derived-property, target reclassification, and parent-flight structural tests.
+- [x] Add move/add/remove structural experiment at 20, 100, and 500 unrelated stairs.
+- [x] Record JSON/CSV outputs and document candidate-set reduction separately from runtime.
+- [ ] Run the full existing IFC/SHACL regression suite in the pinned Python 3.11.1 environment.
+- [x] Static audit: parse all 14 active SPARQL queries and verify ontology metadata covers every declared graph predicate.
+- [ ] Re-run metadata audit against the final pinned Python 3.11.1 / RDFLib 7.6.0 environment and review any future SPARQL constructs outside the current source-level audit.
+- [x] Add tests for multiple-parent and inconsistent materialized inverse-link contexts; unresolved contexts are not forced into a single-/multi-flight profile.
+- [ ] Add tests for multiple storeys, cyclic relations, and geometry-derived dependencies.
+- [ ] Benchmark selector overhead and end-to-end GUI latency on a larger IFC/RDF graph.
+- [ ] Review regulatory applicability and ensure no synthetic result is described as code-ground-truth validation.
+- [x] Prepare a revised manuscript and supplemental-material draft with the bounded Approach A method and results.
+- [ ] Finalize manuscript and supplement after the pinned-environment IFC/SHACL regression suite and co-author review.
+- [ ] Keep this extension unreleased until the checks above are complete; do not reuse the v1.1.0 DOI for modified contents.
+
+- [x] Add 11-edit cross-rule dependency regression covering all 14 active rules (21 observed SPARQL transitions; zero missed).
+- [x] Re-run 29 targeted graph-level, regulatory-applicability, compound-change, and illustrative MEP tests in the review environment.
+- [x] Re-run nine structural scenarios (zero missed pairs; zero SPARQL discrepancies).
+- [ ] Run full IFC/SHACL regressions and 72-case outcome verification in the pinned Python 3.11.1 environment before release.
+
+- [x] Run five compound multi-component graph-change patterns at 20/100/500 background sizes (15 scenario-size runs; zero missed required changes).
+- [x] Run compound-change regression tests, including unchanged-sibling propagation and all 14 active rule identifiers.
+- [ ] Re-run the complete IFC/SHACL test suite and the 72-case outcome verification in the pinned Python 3.11.1 environment before release.
+- [ ] Do not describe the compound graph study as an IFC-level or independent-project validation.
+
+
+## Major Comment 4 — controlled graph-scale benchmark
+
+- [x] Add deterministic synthetic RDF graphs scaled from 49 to 2,000 stair-flight targets while keeping the 14 active rules fixed.
+- [x] Calibrate the 49-flight reference graph to the reported 17 stairs, 59 railings, and 26 storeys; disclose that it is not the confidential IFC.
+- [x] Record RDF triple counts, serialized graph size, selector overhead, full-query timings, selective-pipeline timings, and SPARQL parity.
+- [x] Include selector overhead in the selective SPARQL pipeline timing.
+- [x] Record six scale points with three repetitions per timing; all four required transitions were selected with no misses.
+- [x] Add nested rule-count sensitivity for 4, 8, and 14 existing rules at 49, 500, and 2,000 flights.
+- [x] Confirm zero missed required changes across all nine rule-count sensitivity combinations.
+- [x] Add regression tests for exact flight counts, reference-scale entity counts, and rule-metadata filtering.
+- [ ] Run the optional full-versus-targetNode SHACL benchmark in the pinned Python 3.11.1 / pySHACL 0.40.2 environment.
+- [ ] Repeat both graph-size and rule-count sensitivity benchmarks in the pinned research environment before using absolute timing values as final publication measurements.
+- [x] Keep the graph-scale experiment explicitly separate from IFC parsing, geometry, GUI, and independent-project validation.
+- [x] Include the low-rule-count result where selector overhead can exceed query savings; do not generalize a speedup across all workloads.
+- [ ] Repeat graph-size and rule-set-size sensitivity in the pinned Python 3.11.1 / pySHACL environment before final publication.
+- [ ] Complete full IFC/SHACL regressions and co-author review before creating a new versioned DOI.
