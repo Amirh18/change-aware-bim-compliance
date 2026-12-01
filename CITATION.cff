@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: >-
-  This is an unreleased Approach A working package (v1.2.0-rc7). Cite only after
-  the version-specific Zenodo archive has been published and its DOI verified.
+  Research reproducibility package v1.2.0, based on the validated rc7 source.
+  Use the version-specific Zenodo DOI when available.
 title: "Change-Aware BIM Compliance Checking: Code and Synthetic IFC Reproducibility Package"
 type: software
-version: "1.2.0-rc7"
+version: "1.2.0"
 url: "https://github.com/Amirh18/change-aware-bim-compliance"
 authors:
   - family-names: Asgari

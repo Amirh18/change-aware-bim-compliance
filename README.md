@@ -6,11 +6,10 @@
 >
 > Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour
 
-This is an **unreleased Approach A working package** built on the corrected v1.1.0
-research baseline. It adds ontology-driven dependency selection, cross-rule graph
-regression tests, and a structural-change experiment. It is the unreleased working candidate **v1.2.0-rc7**; a new version-specific DOI is pending. The original v1.0.0
-snapshot remains at https://zenodo.org/records/24406900. The externally supplied
-IFC model used in the manuscript's larger-model case study is not included.
+This is the **v1.2.0 research reproducibility package**, prepared from the validated
+v1.2.0-rc7 source for the revised JCEM manuscript. The release tag and version-specific
+Zenodo DOI must be verified before citation. The externally supplied IFC model is not
+included. See `docs/RELEASE_V1.2.0.md` for the release scope, evidence and publication steps.
 
 ## Repository layout
 
@@ -211,19 +210,19 @@ For optional GUI visualization, install `matplotlib`, `numpy`, and `networkx` in
 Software and ontology: **MIT**. Original synthetic IFC fixtures, mutation definitions,
 recorded results and documentation: **CC BY 4.0**. See `LICENSES.md`.
 
-The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is retained for provenance; it does not contain this corrected version. Use `CITATION.cff` for source metadata. Cite v1.1.0 using its published DOI; the cumulative rc7 candidate has no assigned DOI. Cite the new version only after its archive has been published and verified.
+The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is retained for provenance; it does not contain this corrected version. Use `CITATION.cff` for source metadata. Cite v1.1.0 using its published DOI only for the historical version. For v1.2.0, use its own verified release and version-specific DOI once available.
 
 ## Release status
 
-- Corrected v1.1.0 is published at https://doi.org/10.5281/zenodo.24518101; this cumulative rc7 extension is unreleased.
+- Corrected v1.1.0 is published at https://doi.org/10.5281/zenodo.24518101; the v1.2.0 package is prepared for release from the rc7 implementation.
 - The corrected 72-case results were recorded on 2026-11-22 UTC. Subsequent baseline and MEP/Rule 13 regression checks were author-executed; the author-executed 2026-11-30 verification reproduced all 72 archived non-timing outcomes.
 - The externally supplied model is excluded. Preserve existing licenses and fixture bytes.
 - Verify the release file manifest, tag, archive metadata and version-specific DOI before manuscript submission.
 
 
-## Dependency-aware selection and regulatory-context extension (unreleased research work; working candidate v1.2.0-rc4, validated working snapshot)
+## Historical development stages: rc4 dependency selection and regulatory context
 
-The current working extension adds ontology-declared dependencies for Rules 1-14, a graph-delta selector, and a separate structural-change experiment. Rule 15 is prototype-only. See `docs/DEPENDENCY_SELECTION.md`. The extension is not part of the previously deposited v1.1.0 archive. It remains an unreleased working package until co-authors review the changes and a new versioned archive is published. The pinned Windows regression and benchmark reports are included; regulatory adjudication remains pending.
+The rc4 extension added ontology-declared dependencies for Rules 1-14, a graph-delta selector, and a separate structural-change experiment. Rule 15 is prototype-only. See `docs/DEPENDENCY_SELECTION.md`. The extension is not part of the previously deposited v1.1.0 archive. The rc4 snapshot is retained for benchmark provenance. The pinned Windows regression and benchmark reports are included; regulatory adjudication remains pending.
 
 ## rc5 candidate — explicit regulatory profile selection (Major Comment 5)
 
@@ -232,7 +231,7 @@ The new, separate RDF-linked Python profile-aware evaluator is in `src/profile_c
 See `docs/MAJOR_COMMENT_5_PROFILE_SELECTION.md` for the supported profiles, example
 commands, observed targeted tests and important scope limitations. The profile-aware
 path is not the existing GUI or SHACL benchmark and is not an expert-certified legal check.
-The author reported 28/28 targeted and 53/53 complete pytest tests passing on Windows (2026-11-30, Python 3.11.1). The console record was supplied; the XML should be preserved locally. No new DOI is assigned.
+The author reported 28/28 targeted and 53/53 complete pytest tests passing on Windows (2026-11-30, Python 3.11.1). The console record was supplied; the XML should be preserved locally. No separate DOI was assigned to rc5.
 
 ## rc6 candidate — strict IFC dimensional normalization (Major Comment 6)
 
