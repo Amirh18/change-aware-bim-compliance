@@ -1,0 +1,210 @@
+{
+  "status": "PRELIMINARY_IFC_FIXTURE_MUTATIONS_NOT_EXPERT_VALIDATED",
+  "timestamp_utc": "2026-11-30T07:52:10.396978+00:00",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.16299-SP0",
+  "original_fixture_sha256": "737ac58bd9e1a7480c40bb160b6711981a8d3ed56b60129403b430251df4eaca",
+  "model_state": "IFCOpenShell-generated temporary copies of uploaded IFC4 fixture",
+  "unit_assumption": "Original fixture has no UnitsInContext. Generated copies explicitly declare millimetres; original files unchanged.",
+  "regulatory_applicability_expert_verified": false,
+  "timing_scope": "SPARQL rule checks on already built RDF graphs; excludes IFC parsing/graph construction/display",
+  "scope_warning": "Controlled rule-formula tests only; regulatory profiles and independent ground truth remain unverified",
+  "cases": [
+    {
+      "case_id": "M001",
+      "target_rules": [
+        1
+      ],
+      "protocol_expectation": "PASS → FAIL",
+      "case_parameters": {
+        "target_rule": 1,
+        "property": "h",
+        "baseline": {
+          "g": 280,
+          "h": 175
+        },
+        "new_value": 159,
+        "notes": []
+      },
+      "protocol_target_expectations_matched": true,
+      "old_full_status": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS",
+        "8": "PASS",
+        "9": "PASS",
+        "10": "NOT_APPLICABLE",
+        "11": "PASS",
+        "12": "NOT_APPLICABLE",
+        "13": "NOT_APPLICABLE",
+        "14": "NOT_APPLICABLE"
+      },
+      "new_full_status": {
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS",
+        "8": "PASS",
+        "9": "PASS",
+        "10": "NOT_APPLICABLE",
+        "11": "PASS",
+        "12": "NOT_APPLICABLE",
+        "13": "NOT_APPLICABLE",
+        "14": "NOT_APPLICABLE"
+      },
+      "full_changed_rule_ids": [
+        1
+      ],
+      "full_outward_changed_rule_ids": [
+        1
+      ],
+      "class_scoped_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "class_scoped_changed_rule_ids": [
+        1
+      ],
+      "class_scoped_missed_detailed": [],
+      "class_scoped_extra_detailed": [],
+      "class_scoped_missed_outward": [],
+      "gui_analyzer_changed_rule_ids": [],
+      "gui_analyzer_missed_outward": [
+        1
+      ],
+      "gui_analyzer_extra_outward": [],
+      "shacl_disagreement_rule_ids": [],
+      "mean_full_seconds": 0.21530404896475375,
+      "std_full_seconds": null,
+      "mean_partial_seconds": 0.24385135201737285,
+      "std_partial_seconds": null,
+      "full_timing_samples": [
+        0.21530404896475375
+      ],
+      "partial_timing_samples": [
+        0.24385135201737285
+      ],
+      "ratio_full_over_partial": 0.8829315367068981,
+      "status": "COMPLETED_DIAGNOSTIC"
+    },
+    {
+      "case_id": "M002",
+      "target_rules": [
+        1
+      ],
+      "protocol_expectation": "FAIL → PASS",
+      "case_parameters": {
+        "target_rule": 1,
+        "property": "h",
+        "baseline": {
+          "g": 280,
+          "h": 159
+        },
+        "new_value": 160,
+        "notes": []
+      },
+      "protocol_target_expectations_matched": true,
+      "old_full_status": {
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS",
+        "8": "PASS",
+        "9": "PASS",
+        "10": "NOT_APPLICABLE",
+        "11": "PASS",
+        "12": "NOT_APPLICABLE",
+        "13": "NOT_APPLICABLE",
+        "14": "NOT_APPLICABLE"
+      },
+      "new_full_status": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS",
+        "8": "PASS",
+        "9": "PASS",
+        "10": "NOT_APPLICABLE",
+        "11": "PASS",
+        "12": "NOT_APPLICABLE",
+        "13": "NOT_APPLICABLE",
+        "14": "NOT_APPLICABLE"
+      },
+      "full_changed_rule_ids": [
+        1
+      ],
+      "full_outward_changed_rule_ids": [
+        1
+      ],
+      "class_scoped_rule_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "class_scoped_changed_rule_ids": [
+        1
+      ],
+      "class_scoped_missed_detailed": [],
+      "class_scoped_extra_detailed": [],
+      "class_scoped_missed_outward": [],
+      "gui_analyzer_changed_rule_ids": [],
+      "gui_analyzer_missed_outward": [
+        1
+      ],
+      "gui_analyzer_extra_outward": [],
+      "shacl_disagreement_rule_ids": [],
+      "mean_full_seconds": 0.13618037896230817,
+      "std_full_seconds": null,
+      "mean_partial_seconds": 0.12078403704799712,
+      "std_partial_seconds": null,
+      "full_timing_samples": [
+        0.13618037896230817
+      ],
+      "partial_timing_samples": [
+        0.12078403704799712
+      ],
+      "ratio_full_over_partial": 1.1274700058931866,
+      "status": "COMPLETED_DIAGNOSTIC"
+    }
+  ],
+  "summary": {
+    "n_requested": 2,
+    "n_completed": 2,
+    "n_errors": 0,
+    "total_class_scoped_missed_outward": 0,
+    "total_gui_analyzer_missed_outward": 2,
+    "total_gui_analyzer_extra_outward": 0,
+    "n_with_shacl_discrepancy": 0,
+    "target_expectation_matches": 2,
+    "n_protocol_expectation_mismatches": 0,
+    "median_full_over_class_scoped_ratio": 1.0052007713000424
+  }
+}

@@ -26,3 +26,8 @@ STAIR*.ifc
 *.bak
 smoke.csv
 reproduced_72.csv
+
+# Research-owned synthetic unit-test fixtures only
+!data/unit_demo/*.ifc
+# Local diagnostics may include confidential model identifiers
+artifacts/

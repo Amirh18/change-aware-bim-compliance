@@ -1,0 +1,342 @@
+{
+  "study": "synthetic_structural_dependency_selection",
+  "scope": "Rules 9 and 10 only; graph-level candidate selection and exhaustive outcome comparison",
+  "not_claimed": [
+    "regulatory ground truth",
+    "IFC parsing or RDF construction speedup",
+    "SPARQL/SHACL execution speedup",
+    "validation on independently collected projects"
+  ],
+  "cases": [
+    {
+      "operation": "move",
+      "unrelated_single_flight_stairs": 20,
+      "flight_count_union": 23,
+      "potential_rule_instance_pairs": 46,
+      "full_rule_instance_candidates": 25,
+      "selected_rule_instance_candidates": 5,
+      "actual_status_transitions": 4,
+      "newly_created_eligible_pairs": 0,
+      "removed_eligible_pairs": 0,
+      "required_rule_instance_changes": 4,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 1,
+      "candidate_reduction_percent": 80.0,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Moved"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        }
+      ]
+    },
+    {
+      "operation": "add",
+      "unrelated_single_flight_stairs": 20,
+      "flight_count_union": 24,
+      "potential_rule_instance_pairs": 48,
+      "full_rule_instance_candidates": 25,
+      "selected_rule_instance_candidates": 3,
+      "actual_status_transitions": 2,
+      "newly_created_eligible_pairs": 1,
+      "removed_eligible_pairs": 0,
+      "required_rule_instance_changes": 3,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 0,
+      "candidate_reduction_percent": 88.0,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Added"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        }
+      ]
+    },
+    {
+      "operation": "remove",
+      "unrelated_single_flight_stairs": 20,
+      "flight_count_union": 23,
+      "potential_rule_instance_pairs": 46,
+      "full_rule_instance_candidates": 24,
+      "selected_rule_instance_candidates": 3,
+      "actual_status_transitions": 2,
+      "newly_created_eligible_pairs": 0,
+      "removed_eligible_pairs": 1,
+      "required_rule_instance_changes": 3,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 0,
+      "candidate_reduction_percent": 87.5,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Moved"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        }
+      ]
+    },
+    {
+      "operation": "move",
+      "unrelated_single_flight_stairs": 100,
+      "flight_count_union": 103,
+      "potential_rule_instance_pairs": 206,
+      "full_rule_instance_candidates": 105,
+      "selected_rule_instance_candidates": 5,
+      "actual_status_transitions": 4,
+      "newly_created_eligible_pairs": 0,
+      "removed_eligible_pairs": 0,
+      "required_rule_instance_changes": 4,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 1,
+      "candidate_reduction_percent": 95.2381,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Moved"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        }
+      ]
+    },
+    {
+      "operation": "add",
+      "unrelated_single_flight_stairs": 100,
+      "flight_count_union": 104,
+      "potential_rule_instance_pairs": 208,
+      "full_rule_instance_candidates": 105,
+      "selected_rule_instance_candidates": 3,
+      "actual_status_transitions": 2,
+      "newly_created_eligible_pairs": 1,
+      "removed_eligible_pairs": 0,
+      "required_rule_instance_changes": 3,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 0,
+      "candidate_reduction_percent": 97.1429,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Added"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        }
+      ]
+    },
+    {
+      "operation": "remove",
+      "unrelated_single_flight_stairs": 100,
+      "flight_count_union": 103,
+      "potential_rule_instance_pairs": 206,
+      "full_rule_instance_candidates": 104,
+      "selected_rule_instance_candidates": 3,
+      "actual_status_transitions": 2,
+      "newly_created_eligible_pairs": 0,
+      "removed_eligible_pairs": 1,
+      "required_rule_instance_changes": 3,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 0,
+      "candidate_reduction_percent": 97.1154,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Moved"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        }
+      ]
+    },
+    {
+      "operation": "move",
+      "unrelated_single_flight_stairs": 500,
+      "flight_count_union": 503,
+      "potential_rule_instance_pairs": 1006,
+      "full_rule_instance_candidates": 505,
+      "selected_rule_instance_candidates": 5,
+      "actual_status_transitions": 4,
+      "newly_created_eligible_pairs": 0,
+      "removed_eligible_pairs": 0,
+      "required_rule_instance_changes": 4,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 1,
+      "candidate_reduction_percent": 99.0099,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Moved"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        }
+      ]
+    },
+    {
+      "operation": "add",
+      "unrelated_single_flight_stairs": 500,
+      "flight_count_union": 504,
+      "potential_rule_instance_pairs": 1008,
+      "full_rule_instance_candidates": 505,
+      "selected_rule_instance_candidates": 3,
+      "actual_status_transitions": 2,
+      "newly_created_eligible_pairs": 1,
+      "removed_eligible_pairs": 0,
+      "required_rule_instance_changes": 3,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 0,
+      "candidate_reduction_percent": 99.4059,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Added"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_NewSibling"
+        }
+      ]
+    },
+    {
+      "operation": "remove",
+      "unrelated_single_flight_stairs": 500,
+      "flight_count_union": 503,
+      "potential_rule_instance_pairs": 1006,
+      "full_rule_instance_candidates": 504,
+      "selected_rule_instance_candidates": 3,
+      "actual_status_transitions": 2,
+      "newly_created_eligible_pairs": 0,
+      "removed_eligible_pairs": 1,
+      "required_rule_instance_changes": 3,
+      "missed_transitions": 0,
+      "sparql_discrepancies": 0,
+      "sparql_mismatch_details": [],
+      "extra_selected_pairs": 0,
+      "candidate_reduction_percent": 99.4048,
+      "missed_pair_ids": [],
+      "selected_pairs": [
+        {
+          "rule_id": 9,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_Moved"
+        },
+        {
+          "rule_id": 10,
+          "focus_node": "http://example.com/stairOntology#Flight_OldSibling"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "n_cases": 9,
+    "n_with_missed_transitions": 0,
+    "total_missed_transitions": 0,
+    "n_cases_with_sparql_discrepancy": 0,
+    "total_sparql_discrepancies": 0,
+    "total_full_rule_instance_candidates": 1902,
+    "total_selected_rule_instance_candidates": 33,
+    "total_actual_status_transitions": 24,
+    "total_newly_created_eligible_pairs": 3,
+    "total_removed_eligible_pairs": 3,
+    "total_required_rule_instance_changes": 30,
+    "total_extra_selected_pairs": 3,
+    "aggregate_candidate_reduction_percent": 98.265,
+    "candidate_precision_percent": 90.9091,
+    "min_candidate_reduction_percent": 80.0,
+    "max_candidate_reduction_percent": 99.4059
+  }
+}

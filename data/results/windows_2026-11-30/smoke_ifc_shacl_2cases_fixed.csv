@@ -1,0 +1,3 @@
+﻿case_id,status,target_rules,protocol_target_expectations_matched,full_changed_rule_ids,class_scoped_changed_rule_ids,class_scoped_missed_outward,gui_analyzer_missed_outward,gui_analyzer_extra_outward,shacl_disagreement_rule_ids,mean_full_seconds,mean_partial_seconds,ratio_full_over_partial,error
+M001,COMPLETED_DIAGNOSTIC,[1],True,[1],[1],[],[],[],[],0.12918290309607983,0.12224187701940536,1.056781082276515,
+M002,COMPLETED_DIAGNOSTIC,[1],True,[1],[1],[],[],[],[],0.13155816099606454,0.12296546809375286,1.0698789101974575,

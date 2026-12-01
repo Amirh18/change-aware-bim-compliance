@@ -1,0 +1,16 @@
+﻿scenario,unrelated_single_flight_stairs,full_eligible_rule_instance_pairs,selected_rule_instance_candidates,status_transitions,newly_eligible_pairs,removed_eligible_pairs,required_rule_instance_changes,missed_required_changes,extra_selected_candidates,candidate_reduction_percent,candidate_precision_percent,changed_rule_ids
+move_plus_dimensions,20,213,13,9,0,0,9,0,4,93.8967,69.2308,2;3;4;7;9;10
+add_flight_to_single_parent,20,221,11,2,9,0,11,0,0,95.0226,100.0,1;2;3;4;5;6;7;8;9;10
+remove_flight_from_multi_parent,20,212,11,2,0,9,11,0,0,94.8113,100.0,1;2;3;4;5;6;7;8;9;10
+multi_railing_reclassification,20,216,9,0,5,4,9,0,0,95.8333,100.0,11;12;13;14
+coordinated_multi_component,20,221,34,13,9,0,22,0,12,84.6154,64.7059,1;2;3;4;5;6;7;8;9;10;11;13;14
+move_plus_dimensions,100,933,13,9,0,0,9,0,4,98.6066,69.2308,2;3;4;7;9;10
+add_flight_to_single_parent,100,941,11,2,9,0,11,0,0,98.831,100.0,1;2;3;4;5;6;7;8;9;10
+remove_flight_from_multi_parent,100,932,11,2,0,9,11,0,0,98.8197,100.0,1;2;3;4;5;6;7;8;9;10
+multi_railing_reclassification,100,936,9,0,5,4,9,0,0,99.0385,100.0,11;12;13;14
+coordinated_multi_component,100,941,34,13,9,0,22,0,12,96.3868,64.7059,1;2;3;4;5;6;7;8;9;10;11;13;14
+move_plus_dimensions,500,4533,13,9,0,0,9,0,4,99.7132,69.2308,2;3;4;7;9;10
+add_flight_to_single_parent,500,4541,11,2,9,0,11,0,0,99.7578,100.0,1;2;3;4;5;6;7;8;9;10
+remove_flight_from_multi_parent,500,4532,11,2,0,9,11,0,0,99.7573,100.0,1;2;3;4;5;6;7;8;9;10
+multi_railing_reclassification,500,4536,9,0,5,4,9,0,0,99.8016,100.0,11;12;13;14
+coordinated_multi_component,500,4541,34,13,9,0,22,0,12,99.2513,64.7059,1;2;3;4;5;6;7;8;9;10;11;13;14

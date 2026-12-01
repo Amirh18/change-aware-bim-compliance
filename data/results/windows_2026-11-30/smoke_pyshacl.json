@@ -1,0 +1,162 @@
+{
+  "study": "Controlled semantic-graph and rule-set-size scalability benchmark",
+  "status": "SYNTHETIC_GRAPH_BENCHMARK_NOT_IFC_PROJECT_VALIDATION",
+  "timestamp_utc": "2026-11-30T07:52:29.613965+00:00",
+  "environment": {
+    "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.16299-SP0",
+    "processor": "Intel64 Family 6 Model 69 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "visible_cpu_count": 4,
+    "total_memory_gb": null,
+    "rdflib": "7.6.0",
+    "pyshacl": "0.40.2",
+    "requested_engine": "both",
+    "effective_engine": "both",
+    "repetitions": 1,
+    "available_active_rules": 14,
+    "rule_count_sensitivity_levels": [
+      4
+    ]
+  },
+  "design": {
+    "scale_axis": "number of stair-flight targets and associated stair/railing/storey entities",
+    "available_rule_dictionary": 14,
+    "rule_count_sensitivity_levels": [
+      4
+    ],
+    "edit": "one focal flight receives simultaneous riser-height, tread-length, riser-count, and derived climb-height edits",
+    "full_path": "all selected SPARQL rules over all targets; matching class-targeted SHACL shapes when available",
+    "selective_path": "ontology-declared affected rule-instance candidates; targetNode-scoped SHACL shapes when available",
+    "timing_boundary": "validation-stage graph preparation, shape construction, evaluation, and result parsing; excludes IFC parsing and RDF graph construction",
+    "caveat": "synthetic RDF graphs are not IFC files, independent projects, or regulatory ground truth",
+    "candidate_reduction_denominator": "all target-rule pairs enumerated in the exhaustive status map, including not-applicable and insufficient-information contexts",
+    "rule_count_scaling": "nested subsets of the existing 14 active rules: 4, 8, or 14; no additional unvalidated rules are introduced",
+    "timing_scope_detail": "full SPARQL timing runs the selected 4-, 8-, or 14-rule subset; selective pipeline timing includes ontology selector graph-delta work plus VALUES-restricted queries; both operate on prebuilt RDF graphs"
+  },
+  "results": [
+    {
+      "requested_flights": 49,
+      "active_rule_count": 4,
+      "active_rule_ids": [
+        1,
+        2,
+        11,
+        13
+      ],
+      "graph": {
+        "rdf_triples": 1205,
+        "rdf_ntriples_serialized_bytes": 182583,
+        "graph_build_seconds_excluded_from_validation_timing": 0.05910313385538757,
+        "flights": 49,
+        "stairs": 17,
+        "railings": 59,
+        "storeys": 26
+      },
+      "change": {
+        "changed_properties": [
+          "hasRiserHeight",
+          "hasTreadLength",
+          "hasNumberOfRisers",
+          "hasClimbHeight"
+        ],
+        "focal_flight": "http://example.com/stairOntology#ScaleFlight_0000001",
+        "focal_parent": "http://example.com/stairOntology#ScaleStair_000001"
+      },
+      "dependency_selection": {
+        "all_target_rule_pairs": 137,
+        "required_changed_pairs": 1,
+        "selected_candidates": 2,
+        "missed_required_pairs": 0,
+        "extra_candidates": 1,
+        "candidate_precision": 0.5,
+        "candidate_set_reduction_percent": 98.54014598540147,
+        "selector_timing": {
+          "median_seconds": 0.038912458112463355,
+          "mean_seconds": 0.038912458112463355,
+          "stdev_seconds": 0.0,
+          "min_seconds": 0.038912458112463355,
+          "max_seconds": 0.038912458112463355,
+          "samples_seconds": [
+            0.038912458112463355
+          ]
+        },
+        "missed_pairs": []
+      },
+      "sparql": {
+        "full": {
+          "median_seconds": 0.07357179606333375,
+          "mean_seconds": 0.07357179606333375,
+          "stdev_seconds": 0.0,
+          "min_seconds": 0.07357179606333375,
+          "max_seconds": 0.07357179606333375,
+          "samples_seconds": [
+            0.07357179606333375
+          ]
+        },
+        "selective": {
+          "median_seconds": 0.03640298289246857,
+          "mean_seconds": 0.03640298289246857,
+          "stdev_seconds": 0.0,
+          "min_seconds": 0.03640298289246857,
+          "max_seconds": 0.03640298289246857,
+          "samples_seconds": [
+            0.03640298289246857
+          ]
+        },
+        "speedup_full_over_selective_query_only": 2.0210375693843226,
+        "selective_pipeline_including_selector": {
+          "median_seconds": 0.06907037296332419,
+          "mean_seconds": 0.06907037296332419,
+          "stdev_seconds": 0.0,
+          "min_seconds": 0.06907037296332419,
+          "max_seconds": 0.06907037296332419,
+          "samples_seconds": [
+            0.06907037296332419
+          ]
+        },
+        "speedup_full_over_selective_pipeline": 1.0651715476098527,
+        "selective_matches_full_on_selected_pairs": true,
+        "selective_pipeline_matches_full_on_selected_pairs": true,
+        "full_violation_pairs": 25,
+        "selective_violation_pairs": 1
+      },
+      "shacl": {
+        "full": {
+          "median_seconds": 2.491930559044704,
+          "mean_seconds": 2.491930559044704,
+          "stdev_seconds": 0.0,
+          "min_seconds": 2.491930559044704,
+          "max_seconds": 2.491930559044704,
+          "samples_seconds": [
+            2.491930559044704
+          ]
+        },
+        "selective_including_selector_and_shape_construction": {
+          "median_seconds": 0.43886208697222173,
+          "mean_seconds": 0.43886208697222173,
+          "stdev_seconds": 0.0,
+          "min_seconds": 0.43886208697222173,
+          "max_seconds": 0.43886208697222173,
+          "samples_seconds": [
+            0.43886208697222173
+          ]
+        },
+        "speedup_full_over_selective": 5.67816321577679,
+        "full_conforms": false,
+        "selective_conforms": false,
+        "selective_matches_full_on_selected_pairs": true,
+        "full_matches_direct_sparql": true,
+        "full_violation_pairs": 25,
+        "selective_violation_pairs": 1
+      },
+      "checks": {
+        "selector_missed_no_required_pair": true,
+        "full_and_selective_sparql_agree_on_selected_pairs": true,
+        "full_and_selective_sparql_pipeline_agree_on_selected_pairs": true,
+        "full_shacl_matches_direct_sparql": true,
+        "selective_shacl_matches_full_on_selected_pairs": true
+      }
+    }
+  ]
+}

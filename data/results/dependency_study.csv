@@ -1,0 +1,10 @@
+﻿operation,unrelated_single_flight_stairs,flight_count_union,potential_rule_instance_pairs,full_rule_instance_candidates,selected_rule_instance_candidates,actual_status_transitions,newly_created_eligible_pairs,removed_eligible_pairs,required_rule_instance_changes,missed_transitions,sparql_discrepancies,extra_selected_pairs,candidate_reduction_percent
+move,20,23,46,25,5,4,0,0,4,0,0,1,80.0
+add,20,24,48,25,3,2,1,0,3,0,0,0,88.0
+remove,20,23,46,24,3,2,0,1,3,0,0,0,87.5
+move,100,103,206,105,5,4,0,0,4,0,0,1,95.2381
+add,100,104,208,105,3,2,1,0,3,0,0,0,97.1429
+remove,100,103,206,104,3,2,0,1,3,0,0,0,97.1154
+move,500,503,1006,505,5,4,0,0,4,0,0,1,99.0099
+add,500,504,1008,505,3,2,1,0,3,0,0,0,99.4059
+remove,500,503,1006,504,3,2,0,1,3,0,0,0,99.4048

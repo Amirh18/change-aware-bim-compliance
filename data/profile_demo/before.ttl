@@ -1,0 +1,5 @@
+@prefix s: <http://example.com/stairOntology#> .
+@prefix ex: <urn:demo:> .
+ex:stair a s:Stair ; s:hasFlight ex:flight .
+ex:flight a s:StairFlight ; s:isPartOf ex:stair ; s:hasRiserHeight 175 ; s:hasTreadLength 280 ; s:hasNumberOfRisers 16 ; s:hasNosingLength 10 .
+ex:handrail a s:Handrail ; s:hasHandrailHeight 950 .

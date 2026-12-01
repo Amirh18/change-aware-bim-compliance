@@ -3,3 +3,7 @@
 *.py text eol=lf
 *.md text eol=lf
 *.ttl text eol=lf
+
+# Preserve archived data bytes across platforms.
+data/results/** -text
+*.csv -text

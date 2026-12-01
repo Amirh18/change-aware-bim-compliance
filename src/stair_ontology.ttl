@@ -245,3 +245,165 @@
 :ifcMapping rdf:type owl:AnnotationProperty ;
     rdfs:label "IFC mapping" ;
     rdfs:comment "Indicates the corresponding IFC class name for documentation purposes" .
+
+###############################################################
+# Rule-dependency metadata for change-aware rule selection
+#
+# These declarations describe the inputs and structural context of the
+# implemented rules. They are consumed by src/dependency_engine.py.
+# "active" rules 1-14 correspond to the current SPARQL/SHACL study.
+# Rule 15 is marked "prototype" because the storey-level aggregate is not part
+# of the current 14-rule SPARQL/SHACL benchmark.
+###############################################################
+
+:ComplianceRule rdf:type owl:Class ;
+    rdfs:label "Compliance rule" ;
+    rdfs:comment "A machine-readable rule definition used for dependency-aware selection." .
+
+:ruleNumber rdf:type owl:DatatypeProperty .
+:targetClass rdf:type owl:ObjectProperty .
+:usesProperty rdf:type owl:ObjectProperty .
+:usesRelation rdf:type owl:ObjectProperty .
+:contextMode rdf:type owl:DatatypeProperty .
+:contextValue rdf:type owl:DatatypeProperty .
+:ruleStatus rdf:type owl:DatatypeProperty .
+:excludesTargetClass rdf:type owl:ObjectProperty .
+:derivedFrom rdf:type owl:ObjectProperty ;
+    rdfs:comment "Links a derived data property to each source data property on which it depends." .
+
+# Metadata-property domains/ranges make the dependency declarations machine-readable.
+:ruleNumber rdfs:domain :ComplianceRule ; rdfs:range xsd:integer .
+:targetClass rdfs:domain :ComplianceRule ; rdfs:range owl:Class .
+:usesProperty rdfs:domain :ComplianceRule ; rdfs:range owl:DatatypeProperty .
+:usesRelation rdfs:domain :ComplianceRule ; rdfs:range owl:ObjectProperty .
+:contextMode rdfs:domain :ComplianceRule ; rdfs:range xsd:string .
+:contextValue rdfs:domain :ComplianceRule ; rdfs:range xsd:string .
+:ruleStatus rdfs:domain :ComplianceRule ; rdfs:range xsd:string .
+:excludesTargetClass rdfs:domain :ComplianceRule ; rdfs:range owl:Class .
+:derivedFrom rdfs:domain owl:DatatypeProperty ; rdfs:range owl:DatatypeProperty .
+
+# Direct-property rules
+:Rule_01 rdf:type :ComplianceRule ; :ruleNumber 1 ; :targetClass :StairFlight ;
+    :usesProperty :hasRiserHeight, :hasTreadLength ; :ruleStatus "active" .
+:Rule_02 rdf:type :ComplianceRule ; :ruleNumber 2 ; :targetClass :StairFlight ;
+    :usesProperty :hasTreadLength ; :ruleStatus "active" .
+:Rule_03 rdf:type :ComplianceRule ; :ruleNumber 3 ; :targetClass :StairFlight ;
+    :usesProperty :hasRiserHeight, :hasTreadLength ; :ruleStatus "active" .
+:Rule_04 rdf:type :ComplianceRule ; :ruleNumber 4 ; :targetClass :StairFlight ;
+    :usesProperty :hasNosingLength ; :ruleStatus "active" .
+:Rule_05 rdf:type :ComplianceRule ; :ruleNumber 5 ; :targetClass :StairFlight ;
+    :usesProperty :hasRiserHeight, :hasTreadLength ; :ruleStatus "active" .
+:Rule_06 rdf:type :ComplianceRule ; :ruleNumber 6 ; :targetClass :StairFlight ;
+    :usesProperty :hasNumberOfRisers ; :ruleStatus "active" .
+:Rule_07 rdf:type :ComplianceRule ; :ruleNumber 7 ; :targetClass :StairFlight ;
+    :usesProperty :hasNumberOfRisers ; :ruleStatus "active" .
+:Rule_08 rdf:type :ComplianceRule ; :ruleNumber 8 ; :targetClass :StairFlight ;
+    :usesProperty :hasNumberOfRisers ; :ruleStatus "active" .
+
+# Structural applicability depends on the number of flights in the parent stair.
+:Rule_09 rdf:type :ComplianceRule ; :ruleNumber 9 ; :targetClass :StairFlight ;
+    :usesProperty :hasRiserHeight, :hasNumberOfRisers ;
+    :usesRelation :isPartOf, :hasFlight ;
+    :contextMode "parent_flight_cardinality" ;
+    :contextValue "single" ;
+    :ruleStatus "active" .
+:Rule_10 rdf:type :ComplianceRule ; :ruleNumber 10 ; :targetClass :StairFlight ;
+    :usesProperty :hasRiserHeight, :hasNumberOfRisers ;
+    :usesRelation :isPartOf, :hasFlight ;
+    :contextMode "parent_flight_cardinality" ;
+    :contextValue "multi" ;
+    :ruleStatus "active" .
+
+# Railing rules. LandingHandrail is a subclass of Handrail but is deliberately
+# excluded from the stair-hand-rail rules 12 and 14.
+:Rule_11 rdf:type :ComplianceRule ; :ruleNumber 11 ; :targetClass :Guardrail ;
+    :usesProperty :hasGuardrailHeight ; :ruleStatus "active" .
+:Rule_12 rdf:type :ComplianceRule ; :ruleNumber 12 ; :targetClass :Handrail ;
+    :usesProperty :hasHandrailHeight ;
+    :excludesTargetClass :LandingHandrail ;
+    :ruleStatus "active" .
+:Rule_13 rdf:type :ComplianceRule ; :ruleNumber 13 ; :targetClass :LandingHandrail ;
+    :usesProperty :hasLandingHandrailHeight ; :ruleStatus "active" .
+:Rule_14 rdf:type :ComplianceRule ; :ruleNumber 14 ; :targetClass :Handrail ;
+    :usesProperty :hasHandrailHeight ;
+    :excludesTargetClass :LandingHandrail ;
+    :ruleStatus "active" .
+
+# Derived property dependency: climb height = riser height x number of risers.
+:hasClimbHeight :derivedFrom :hasRiserHeight, :hasNumberOfRisers .
+
+# Prototype only: storey-level total climb aggregation. This is deliberately
+# excluded from the active 14-rule selection study unless include_prototype=True.
+:Rule_15 rdf:type :ComplianceRule ; :ruleNumber 15 ; :targetClass :BuildingStorey ;
+    :usesProperty :hasClimbHeight ;
+    :usesRelation :isContainedInStorey, :isPartOf ;
+    :contextMode "storey_aggregation" ;
+    :ruleStatus "prototype" .
+
+###############################################################
+# Source-aware regulatory interpretation metadata (Major Comment 2)
+# These annotations are not consumed by the legacy formula-only benchmark.
+# They preserve source force, profile, and applicability conditions so that
+# future regulatory evaluation does not conflate numeric execution with law.
+###############################################################
+
+:hasStairConfiguration rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Stair ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Normalized stair configuration, e.g., SPIRAL, STRAIGHT, CURVED, UNKNOWN; sourced from IFC predefined type or explicit expert declaration." .
+
+:hasStairUseCategory rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Stair ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Use category for the INSO spiral-stair Table 3 design guidance: PRIVATE, SEMI_PUBLIC, or PUBLIC." .
+
+:hasIntermediateLandingFeasibility rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Stair ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Evidence-based feasibility of providing an intermediate landing within the 16-riser interval: FEASIBLE, IMPRACTICABLE, or UNKNOWN. This is not inferred from riser count alone." .
+
+:normativeForce rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ComplianceRule ;
+    rdfs:range xsd:string .
+:regulatoryContextMode rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ComplianceRule ;
+    rdfs:range xsd:string .
+:sourceClause rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ComplianceRule ;
+    rdfs:range xsd:string .
+:completenessNote rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ComplianceRule ;
+    rdfs:range xsd:string .
+
+:Rule_03 :normativeForce "definition_classifier" ;
+    :sourceClause "INSO 2021 §3-14; ISO 14122-1:2016 §3.3 and Figure 3" ;
+    :completenessNote "Pitch range classifies a stair under the source definition; do not report it as an independent compliance PASS/FAIL result." .
+
+:Rule_05 :normativeForce "advisory_design_guidance" ;
+    :regulatoryContextMode "spiral_stair_and_use_category" ;
+    :sourceClause "INSO 2021 §7-1-3, Table 3, Figure 15" ;
+    :completenessNote "The 480-800 mm relationship supports recommended rise/going combinations; Table 3 distinguishes private, semi-public, and public stairs. Not a standalone mandatory PASS/FAIL threshold." .
+
+:Rule_06 :normativeForce "mandatory_conditional" ;
+    :regulatoryContextMode "spiral_single_flight" ;
+    :sourceClause "INSO 2021 §7-1-2" ;
+    :completenessNote "Minimum three risers; only for a single-flight spiral stair in Section 7 scope." .
+
+:Rule_07 :normativeForce "mandatory_conditional_default" ;
+    :regulatoryContextMode "spiral_single_flight_landing_feasibility" ;
+    :sourceClause "INSO 2021 §7-1-2" ;
+    :completenessNote "Default maximum 16 risers; displaced only when an intermediate landing within the 16-riser interval is impracticable." .
+
+:Rule_08 :normativeForce "mandatory_conditional_exception" ;
+    :regulatoryContextMode "spiral_single_flight_documented_landing_impracticability" ;
+    :sourceClause "INSO 2021 §7-1-2" ;
+    :completenessNote "Maximum 22 risers is an exception requiring evidence that an intermediate landing within the 16-riser interval is impracticable; mutually exclusive with the default 16-riser branch." .
+
+:Rule_10 :completenessNote "The implemented 3000 mm per-flight numeric condition is only part of INSO §6-9; the source also requires a landing before the next flight, with length at least the stair width and at least 800 mm." .
+
+:Rule_11 :completenessNote "The implemented 1100 mm guardrail-height condition is only part of INSO §8-1; §8-1-1 also requires guardrail installation where potential fall height exceeds 500 mm." .
+
+:Rule_14 :normativeForce "mandatory_profile_specific" ;
+    :regulatoryContextMode "OSHA_1926_CONSTRUCTION" ;
+    :sourceClause "29 CFR 1926.1052(c)(6); use (c)(7) when the top stairrail edge also serves as a handrail" ;
+    :completenessNote "Preserve the 30-37 inch controlling range for (c)(6); (c)(7) has a 36-37 inch range. Do not round boundaries to 760-940 mm for threshold decisions." .
