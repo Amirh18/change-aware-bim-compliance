@@ -11,16 +11,12 @@ url: "https://github.com/Amirh18/change-aware-bim-compliance"
 authors:
   - family-names: Asgari
     given-names: Amirhossein
-    affiliation: University of Tehran
   - family-names: Taghaddos
     given-names: Hosein
-    affiliation: University of Tehran
   - family-names: Ramezanianpour
     given-names: Amirmohammad
-    affiliation: University of Tehran
   - family-names: Sadeghi
     given-names: Naimeh
-    affiliation: K. N. Toosi University of Technology
 repository-code: "https://github.com/Amirh18/change-aware-bim-compliance"
 keywords:
   - BIM
