@@ -284,3 +284,23 @@ The author reported 28/28 targeted and 53/53 complete pytest tests passing on Wi
 ## Historical rc7 development stage — component-level state comparison
 
 See `docs/COMPONENT_TRANSITIONS.md`. The new runner evaluates full and selective component-level state maps and tests complete report reconstruction; IFC identity uses GlobalId. Rule 9 metadata now includes `hasFlight`; the old TBox is preserved for historical replay. The author reported 14/14 targeted and 96/96 complete pytest tests passing in the pinned Windows environment, plus 72/72 component-level IFC experiments with 84 required transitions, zero misses and full SPARQL/SHACL reconstruction agreement. M050 contains one masked FAIL-to-insufficient-information transition. These are console-confirmed results; original XML/JSON/CSV records have not yet been incorporated. The profile, strict unit and component-report paths remain separate research implementations.
+
+## Component-level verification ? 2 December 2026
+
+The complete machine-readable evidence from the December 2
+reproducibility run is available in
+[data/results/component_validation_2026-12-02/](data/results/component_validation_2026-12-02/).
+
+The run reproduced all principal component-level results:
+72/72 completed IFC mutations, 84 required transitions,
+223 selected candidates, 852 exhaustive pair opportunities,
+zero missed transitions, one masked transition, and 72/72
+SPARQL and SHACL reconstruction agreement.
+
+All 14 targeted tests and all 96 regression tests passed.
+JSON, CSV, pytest XML, environment requirements, source
+commit information and SHA-256 checksums are included.
+
+These are newly generated verification records, not the
+original November 30 raw files. Historical timing results
+remain unchanged.
