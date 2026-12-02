@@ -1,0 +1,175 @@
+(.venv) PS C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6> python repair_rc6_ifc_fixtures.py
+Patched: explicit_override.ifc SHA256: 50eac9b7f4be7a3072956edea0512026343606d2029c41c5cdaf55f14cd4b5d2
+Patched: landing.ifc SHA256: ea3ec7a7e716c8955118475643c0f44cc37d6ad5a5a45e55bff2afaa85dc6758
+Patched: conflict_304_8.ifc SHA256: 5743a3a9bda5316093bfe9caaabb24ea9e3aaf5ab4e73ed5b097ef26cefa6fe1
+Fixture hashes and manifest entries verified.
+Backups: C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6\artifacts\rc6_fixture_repair_backup
+Production code, tests, original fixtures and historical results unchanged.
+Run the 29 unit tests again; no IFC/SHACL execution performed by this repair.
+(.venv) PS C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6> python -m pytest -v tests/test_ifc_un
+it_check.py --junitxml=artifacts/pytest-units-fixed.xml
+================================================= test session starts =================================================
+platform win32 -- Python 3.11.1, pytest-9.0.2, pluggy-1.7.0 -- C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc4\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6
+collected 29 items
+
+tests/test_ifc_unit_check.py::test_factors[unit0-expected0] PASSED                                               [  3%]
+tests/test_ifc_unit_check.py::test_factors[unit1-expected1] PASSED                                               [  6%]
+tests/test_ifc_unit_check.py::test_factors[unit2-expected2] PASSED                                               [ 10%]
+tests/test_ifc_unit_check.py::test_factors[unit3-expected3] PASSED                                               [ 13%]
+tests/test_ifc_unit_check.py::test_factors[unit4-expected4] PASSED                                               [ 17%]
+tests/test_ifc_unit_check.py::test_explicit_override_and_native_agree PASSED                                     [ 20%]
+tests/test_ifc_unit_check.py::test_304_8_conflict_does_not_infer_unit PASSED                                     [ 24%]
+tests/test_ifc_unit_check.py::test_missing_or_invalid_unit_never_falls_back PASSED                               [ 27%]
+tests/test_ifc_unit_check.py::test_count_not_scaled_and_not_rounded PASSED                                       [ 31%]
+tests/test_ifc_unit_check.py::test_untyped_property_requires_explicit_length_unit PASSED                         [ 34%]
+tests/test_ifc_unit_check.py::test_no_rounding_near_threshold PASSED                                             [ 37%]
+tests/test_ifc_unit_check.py::test_invalid_conversion_and_cycle PASSED                                           [ 41%]
+tests/test_ifc_unit_check.py::test_invalid_numeric_and_datatype PASSED                                           [ 44%]
+tests/test_ifc_unit_check.py::test_missing_measurement_propagates_through_real_sparql PASSED                     [ 48%]
+tests/test_ifc_unit_check.py::test_model_normalization_withholds_conflicted_native_and_pset_datum PASSED         [ 51%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[boundary_1099_m] PASSED                          [ 55%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[boundary_1100_m] PASSED                          [ 58%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[conflict_304_8] PASSED                           [ 62%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[duplicate_unit] PASSED                           [ 65%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_cm] PASSED                            [ 68%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_foot] PASSED                          [ 72%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_inch] PASSED                          [ 75%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_m] PASSED                             [ 79%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_mm] PASSED                            [ 82%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[explicit_override] PASSED                        [ 86%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[fractional_count] PASSED                         [ 89%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[invalid_override] PASSED                         [ 93%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[landing] PASSED                                  [ 96%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[missing_unit] PASSED                             [100%]
+
+- generated xml file: C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6\artifacts\pytest-units-fixed.xml -
+================================================= 29 passed in 7.81s ==================================================
+(.venv) PS C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6> $models = @(Get-ChildItem .\data\unit
+_demo\*.ifc | ForEach-Object { $_.FullName })
+(.venv) PS C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6> python src/ifc_unit_check.py --models
+ $models --shacl --out artifacts/unit_normalization.json
+Checking: boundary_1099_m.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: boundary_1100_m.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: conflict_304_8.ifc
+  measurement statuses: {'CONFLICT': 2, 'RESOLVED': 3, 'MISSING': 1} SHACL parity: True
+Checking: duplicate_unit.ifc
+  measurement statuses: {'UNRESOLVED': 4, 'RESOLVED': 1, 'MISSING': 1} SHACL parity: True
+Checking: equivalent_cm.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: equivalent_foot.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: equivalent_inch.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: equivalent_m.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: equivalent_mm.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: explicit_override.ifc
+  measurement statuses: {'RESOLVED': 5, 'MISSING': 1} SHACL parity: True
+Checking: fractional_count.ifc
+  measurement statuses: {'RESOLVED': 4, 'UNRESOLVED': 1, 'MISSING': 1} SHACL parity: True
+Checking: invalid_override.ifc
+  measurement statuses: {'UNRESOLVED': 1, 'RESOLVED': 4, 'MISSING': 1} SHACL parity: True
+Checking: landing.ifc
+  measurement statuses: {'RESOLVED': 6} SHACL parity: True
+Checking: missing_unit.ifc
+  measurement statuses: {'UNRESOLVED': 4, 'RESOLVED': 1, 'MISSING': 1} SHACL parity: True
+Saved: artifacts\unit_normalization.json
+(.venv) PS C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6> python -m pytest -v --junitxml=artifa
+cts/pytest-rc6.xml
+================================================= test session starts =================================================
+platform win32 -- Python 3.11.1, pytest-9.0.2, pluggy-1.7.0 -- C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc4\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6
+collected 82 items
+
+tests/test_compound_change_study.py::test_compound_scenarios_have_no_missed_rule_instance_changes PASSED         [  1%]
+tests/test_compound_change_study.py::test_move_plus_dimensions_propagates_to_unchanged_siblings PASSED           [  2%]
+tests/test_compound_change_study.py::test_compound_scenario_includes_multiple_rule_families PASSED               [  3%]
+tests/test_compound_change_study.py::test_compound_patterns_cover_all_active_rule_ids PASSED                     [  4%]
+tests/test_dependency_coverage.py::test_every_sparql_transition_is_selected_for_supported_property_edits PASSED  [  6%]
+tests/test_dependency_engine.py::test_ontology_declares_14_active_rules_and_one_prototype PASSED                 [  7%]
+tests/test_dependency_engine.py::test_ontology_dependency_metadata_covers_active_sparql_predicates PASSED        [  8%]
+tests/test_dependency_engine.py::test_direct_property_change_selects_only_declared_rules PASSED                  [  9%]
+tests/test_dependency_engine.py::test_flight_move_propagates_to_old_and_new_sibling_sets_without_misses PASSED   [ 10%]
+tests/test_dependency_engine.py::test_reclassification_checks_both_old_and_new_target_classes PASSED             [ 12%]
+tests/test_dependency_engine.py::test_rule9_and_rule10_context_applicability PASSED                              [ 13%]
+tests/test_dependency_engine.py::test_parent_stair_reclassification_propagates_to_child_flights PASSED           [ 14%]
+tests/test_dependency_engine.py::test_flight_reclassification_propagates_to_remaining_siblings PASSED            [ 15%]
+tests/test_dependency_engine.py::test_ambiguous_or_inconsistent_flight_membership_is_unresolved PASSED           [ 17%]
+tests/test_dependency_engine.py::test_structural_study_add_move_remove_has_no_misses_or_sparql_disagreement PASSED [ 18%]
+tests/test_dependency_engine.py::test_72_case_runner_preserves_legacy_gui_comparator PASSED                      [ 19%]
+tests/test_dependency_engine.py::test_gui_analyzer_uses_the_ontology_selector PASSED                             [ 20%]
+tests/test_dependency_metadata_consistency.py::test_ontology_dependencies_match_active_sparql_rules PASSED       [ 21%]
+tests/test_ifc_unit_check.py::test_factors[unit0-expected0] PASSED                                               [ 23%]
+tests/test_ifc_unit_check.py::test_factors[unit1-expected1] PASSED                                               [ 24%]
+tests/test_ifc_unit_check.py::test_factors[unit2-expected2] PASSED                                               [ 25%]
+tests/test_ifc_unit_check.py::test_factors[unit3-expected3] PASSED                                               [ 26%]
+tests/test_ifc_unit_check.py::test_factors[unit4-expected4] PASSED                                               [ 28%]
+tests/test_ifc_unit_check.py::test_explicit_override_and_native_agree PASSED                                     [ 29%]
+tests/test_ifc_unit_check.py::test_304_8_conflict_does_not_infer_unit PASSED                                     [ 30%]
+tests/test_ifc_unit_check.py::test_missing_or_invalid_unit_never_falls_back PASSED                               [ 31%]
+tests/test_ifc_unit_check.py::test_count_not_scaled_and_not_rounded PASSED                                       [ 32%]
+tests/test_ifc_unit_check.py::test_untyped_property_requires_explicit_length_unit PASSED                         [ 34%]
+tests/test_ifc_unit_check.py::test_no_rounding_near_threshold PASSED                                             [ 35%]
+tests/test_ifc_unit_check.py::test_invalid_conversion_and_cycle PASSED                                           [ 36%]
+tests/test_ifc_unit_check.py::test_invalid_numeric_and_datatype PASSED                                           [ 37%]
+tests/test_ifc_unit_check.py::test_missing_measurement_propagates_through_real_sparql PASSED                     [ 39%]
+tests/test_ifc_unit_check.py::test_model_normalization_withholds_conflicted_native_and_pset_datum PASSED         [ 40%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[boundary_1099_m] PASSED                          [ 41%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[boundary_1100_m] PASSED                          [ 42%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[conflict_304_8] PASSED                           [ 43%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[duplicate_unit] PASSED                           [ 45%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_cm] PASSED                            [ 46%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_foot] PASSED                          [ 47%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_inch] PASSED                          [ 48%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_m] PASSED                             [ 50%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[equivalent_mm] PASSED                            [ 51%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[explicit_override] PASSED                        [ 52%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[fractional_count] PASSED                         [ 53%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[invalid_override] PASSED                         [ 54%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[landing] PASSED                                  [ 56%]
+tests/test_ifc_unit_check.py::test_actual_ifc_fixture_and_shacl[missing_unit] PASSED                             [ 57%]
+tests/test_profile_check.py::test_straight_excludes_spiral_and_osha PASSED                                       [ 58%]
+tests/test_profile_check.py::test_rdf_bound_rise_and_derived_climb_proposal PASSED                               [ 59%]
+tests/test_profile_check.py::test_spiral_advisory_and_unresolved_overlap PASSED                                  [ 60%]
+tests/test_profile_check.py::test_explicit_overlap_interpretation_controls_general_rule PASSED                   [ 62%]
+tests/test_profile_check.py::test_profile_switch_without_graph_change PASSED                                     [ 63%]
+tests/test_profile_check.py::test_unselected_and_unknown_profiles PASSED                                         [ 64%]
+tests/test_profile_check.py::test_general_building_explicitly_unsupported PASSED                                 [ 65%]
+tests/test_profile_check.py::test_missing_or_mismatched_target_scope PASSED                                      [ 67%]
+tests/test_profile_check.py::test_iso_excludes_draft_specific_spiral_rules PASSED                                [ 68%]
+tests/test_profile_check.py::test_unreviewed_tread_mapping_does_not_infer_going PASSED                           [ 69%]
+tests/test_profile_check.py::test_removed_and_ambiguous_measurements_do_not_fall_back PASSED                     [ 70%]
+tests/test_profile_check.py::test_missing_inverse_prevents_cardinality_decision PASSED                           [ 71%]
+tests/test_profile_check.py::test_exception_requires_documented_feasibility PASSED                               [ 73%]
+tests/test_profile_check.py::test_osha_datum_and_top_edge_alternative PASSED                                     [ 74%]
+tests/test_profile_check.py::test_landing_target_not_stair_handrail PASSED                                       [ 75%]
+tests/test_profile_check.py::test_guardrail_zone_checks_absence PASSED                                           [ 76%]
+tests/test_profile_check.py::test_missing_target_context_is_not_pass_and_unclassified_rail_reported PASSED       [ 78%]
+tests/test_regulatory_applicability.py::test_rules_5_to_8_require_spiral_context PASSED                          [ 79%]
+tests/test_regulatory_applicability.py::test_rules_6_to_8_require_single_flight_spiral_stair PASSED              [ 80%]
+tests/test_regulatory_applicability.py::test_rule5_is_advisory_not_pass_fail PASSED                              [ 81%]
+tests/test_regulatory_applicability.py::test_rule6_minimum_three_risers PASSED                                   [ 82%]
+tests/test_regulatory_applicability.py::test_rules7_and_8_are_conditional_and_mutually_exclusive PASSED          [ 84%]
+tests/test_regulatory_applicability.py::test_rule3_is_classifier_not_compliance_result PASSED                    [ 85%]
+tests/test_regulatory_applicability.py::test_rule9_requires_single_straight_flight_context PASSED                [ 86%]
+tests/test_regulatory_applicability.py::test_rule10_requires_landing_and_minimum_dimension PASSED                [ 87%]
+tests/test_regulatory_applicability.py::test_rule11_requires_fall_trigger_and_guardrail_presence PASSED          [ 89%]
+tests/test_regulatory_applicability.py::test_rule14_uses_exact_inch_boundaries_and_c7_alternative PASSED         [ 90%]
+tests/test_regulatory_applicability.py::test_profile_separation PASSED                                           [ 91%]
+tests/test_scalability_study.py::test_scaled_graph_has_exact_flight_count_and_both_contexts PASSED               [ 92%]
+tests/test_scalability_study.py::test_compound_property_edit_is_selected_and_sparql_parity_holds PASSED          [ 93%]
+tests/test_scalability_study.py::test_shape_builders_create_full_and_targeted_shape_graphs PASSED                [ 95%]
+tests/test_scalability_study.py::test_scaled_graph_sizes_preserve_exact_counts_and_both_contexts PASSED          [ 96%]
+tests/test_scalability_study.py::test_scaled_graph_exact_large_reference_counts PASSED                           [ 97%]
+tests/test_scalability_study.py::test_scaled_graph_preserves_requested_flight_count_at_large_scales PASSED       [ 98%]
+tests/test_scalability_study.py::test_nested_rule_count_profiles_use_only_existing_rule_metadata PASSED          [100%]
+
+- generated xml file: C:\Users\USER\Desktop\change-aware-bim-compliance-approach-A-1.2.0-rc6\artifacts\pytest-rc6.xml -
+================================================= 82 passed in 30.32s =================================================
+(

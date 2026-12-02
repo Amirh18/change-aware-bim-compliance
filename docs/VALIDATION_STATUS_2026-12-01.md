@@ -26,3 +26,18 @@ in `data/results/component_validation_2026-12-02/`.
 The original November 30 rc7 records and the earlier rc5-rc6
 records remain subject to their historical availability
 limitations. No historical timing data were replaced.
+
+## Historical rc6 evidence recovery - 2 December 2026
+
+The post-repair Windows console transcript has been recovered
+and archived under:
+
+data/results/author_reported_2026-11-30/rc6_corrected_windows_console.txt
+
+All three repaired IFC fixture hashes agree with the archived
+console record. The recovered transcript confirms 29/29
+targeted tests and 82/82 full regression tests.
+
+The original pre-repair failure transcript remains unavailable.
+The recovered console transcript is distinct from original
+machine-readable pytest XML and JSON reports.
