@@ -4,7 +4,7 @@
 
 > **Change-Aware BIM Compliance Checking: A Semantic Knowledge-Graph Framework for Pre-Commit Rule Re-evaluation**
 >
-> Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour
+> Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour · Naimeh Sadeghi
 
 This is the published **v1.2.0 research reproducibility package** for the
 manuscript. The [GitHub release](https://github.com/Amirh18/change-aware-bim-compliance/releases/tag/v1.2.0)
