@@ -6,15 +6,23 @@
 >
 > Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour · Naimeh Sadeghi
 
-This is the published **v1.2.0 research reproducibility package** for the
-manuscript. The [GitHub release](https://github.com/Amirh18/change-aware-bim-compliance/releases/tag/v1.2.0)
-was published on 1 December 2026 at commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`.
-The author-supplied version-specific Zenodo DOI is [10.5281/zenodo.24709093](https://doi.org/10.5281/zenodo.24709093);
-independent retrieval and archive-content verification remain pending.
+This is the **v1.2.1 research reproducibility package**.
+
+Version-specific Zenodo DOI: [10.5281/zenodo.24752148](https://doi.org/10.5281/zenodo.24752148).
+
+This evidence and documentation update preserves the
+computational implementation and historical timing results.
+
+It includes the December 2 component-level verification
+records, the recovered historical rc6 repair transcript,
+updated provenance documentation and four-author citation metadata.
+
+The previous v1.2.0 release and its DOI
+https://doi.org/10.5281/zenodo.24709093 are preserved.
+
+See [v1.2.1 release documentation](docs/RELEASE_V1.2.1.md).
 The externally supplied IFC model is not included.
-See [release documentation](docs/RELEASE_V1.2.0.md) for scope and provenance.
-The main branch may contain post-release documentation corrections; use the
-immutable v1.2.0 tag to identify the released source.
+Confirm public archive availability before manuscript submission.
 
 **Submission context:** The manuscript is prepared for its initial journal submission. Development notes and historical candidate labels refer to internal research preparation, not journal peer review. Topic-based documentation on `main` replaces earlier internal-draft labels; the published v1.2.0 tag and archived evidence remain unchanged. The retained `data/provenance/stair_ontology_rc6.ttl` is an unmodified historical development snapshot; any internal development labels within it are not journal feedback.
 
@@ -257,6 +265,10 @@ The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is reta
 
 ## Release status
 
+- Current archival version: v1.2.1.
+- Version-specific DOI: https://doi.org/10.5281/zenodo.24752148.
+- Verify Zenodo publication and deposited bytes before submission.
+
 - v1.2.0 is published on GitHub (tag `v1.2.0`, commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`). Its author-supplied Zenodo DOI is https://doi.org/10.5281/zenodo.24709093; external verification is pending.
 - Corrected v1.1.0 is preserved at https://doi.org/10.5281/zenodo.24518101; the old DOI does not identify v1.2.0.
 - The corrected 72-case results were recorded on 2026-11-22 UTC. Subsequent baseline and MEP/Rule 13 regression checks were author-executed; the author-executed 2026-11-30 verification reproduced all 72 archived non-timing outcomes.
@@ -283,9 +295,9 @@ The author reported 28/28 targeted and 53/53 complete pytest tests passing on Wi
 
 ## Historical rc7 development stage — component-level state comparison
 
-See `docs/COMPONENT_TRANSITIONS.md`. The new runner evaluates full and selective component-level state maps and tests complete report reconstruction; IFC identity uses GlobalId. Rule 9 metadata now includes `hasFlight`; the old TBox is preserved for historical replay. The author reported 14/14 targeted and 96/96 complete pytest tests passing in the pinned Windows environment, plus 72/72 component-level IFC experiments with 84 required transitions, zero misses and full SPARQL/SHACL reconstruction agreement. M050 contains one masked FAIL-to-insufficient-information transition. These are console-confirmed results; original XML/JSON/CSV records have not yet been incorporated. The profile, strict unit and component-report paths remain separate research implementations.
+See `docs/COMPONENT_TRANSITIONS.md`. The new runner evaluates full and selective component-level state maps and tests complete report reconstruction; IFC identity uses GlobalId. Rule 9 metadata now includes `hasFlight`; the old TBox is preserved for historical replay. The author reported 14/14 targeted and 96/96 complete pytest tests passing in the pinned Windows environment, plus 72/72 component-level IFC experiments with 84 required transitions, zero misses and full SPARQL/SHACL reconstruction agreement. M050 contains one masked FAIL-to-insufficient-information transition. These were initially console-confirmed results. Machine-readable outputs from the December 2 verification run are now included; the original November 30 outputs remain subject to historical availability limitations. The profile, strict unit and component-report paths remain separate research implementations.
 
-## Component-level verification ? 2 December 2026
+## Component-level verification - 2 December 2026
 
 The complete machine-readable evidence from the December 2
 reproducibility run is available in
