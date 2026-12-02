@@ -1,3 +1,21 @@
+# v1.2.1 - Current release context
+
+Version-specific DOI: https://doi.org/10.5281/zenodo.24752148
+
+See [v1.2.1 release documentation](RELEASE_V1.2.1.md).
+
+- Component-level verification records archived.
+- Historical rc6 repair transcript recovered.
+- Four-author citation metadata synchronized.
+- Previous releases and experimental evidence preserved.
+
+Public Zenodo availability and deposited bytes must be
+confirmed before manuscript submission.
+
+The material below is retained as historical documentation.
+
+---
+
 # Current release checklist - v1.2.0
 
 - [x] Complete author-executed Windows regression tests (96/96 reported).

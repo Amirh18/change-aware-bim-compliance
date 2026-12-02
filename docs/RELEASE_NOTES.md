@@ -1,4 +1,22 @@
-﻿# v1.1.0 — Corrected Research Release
+# v1.2.1 - Current release context
+
+Version-specific DOI: https://doi.org/10.5281/zenodo.24752148
+
+See [v1.2.1 release documentation](RELEASE_V1.2.1.md).
+
+- Component-level verification records archived.
+- Historical rc6 repair transcript recovered.
+- Four-author citation metadata synchronized.
+- Previous releases and experimental evidence preserved.
+
+Public Zenodo availability and deposited bytes must be
+confirmed before manuscript submission.
+
+The material below is retained as historical documentation.
+
+---
+
+# v1.1.0 — Corrected Research Release
 
 > **Release context (1 December 2026):** The current GitHub release is v1.2.0; author-supplied archive DOI https://doi.org/10.5281/zenodo.24709093 (external verification pending). Historical v1.1.0 was published at https://doi.org/10.5281/zenodo.24518101. See [current release documentation](RELEASE_V1.2.0.md). Historical statements below describe their original development stage, not the current publication status.
 
