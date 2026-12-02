@@ -42,3 +42,33 @@ The author reported on Windows that rc5 targeted tests passed 28/28 and full pyt
 ## Author-reported Windows validation update (30 November 2026)
 
 The later Windows console record supersedes the earlier development-stage statements about pending IFC execution. 14 targeted tests passed in 12.25 s; 96 total tests passed in 44.19 s. All 72 controlled IFC cases completed, with 852 exhaustive pair opportunities, 223 candidates, 84 required changes, 139 unchanged candidates, zero missed changes, and 72/72 reconstruction and parity checks. M050 Rule 1 was FAIL -> INSUFFICIENT_INFORMATION while the aggregate remained FAIL. The earlier development results remain historical. The original component JSON/CSV and pytest XML were not available during this packaging step; do not describe the console record as a raw data audit. No independent regulatory assessment was performed.
+
+## Reproducibility verification ? 2 December 2026
+
+The Windows verification run reproduced the previously
+reported November 30 component-level findings.
+
+- Targeted tests: 14/14 passed.
+- Full regression suite: 96/96 passed.
+- IFC mutation cases: 72/72 completed.
+- Required transitions: 84.
+- Selected candidates: 223 of 852 exhaustive pairs.
+- Missed transitions: 0.
+- Extra candidates: 139.
+- Masked transitions: 1.
+- Candidate reduction: 73.83%.
+- SPARQL reconstruction agreement: 72/72.
+- SHACL status agreement: 72/72.
+- SHACL reconstruction agreement: 72/72.
+- Historical aggregate agreement: 72/72.
+
+Execution commit:
+61d5fecf0807ba550ef5b4bc92e162bd9cd18141
+
+The machine-readable records and provenance are available in
+`data/results/component_validation_2026-12-02/`.
+
+These records supersede the earlier evidence-availability
+limitation for component-level computational verification,
+but are not the original November 30 raw outputs.
+Independent regulatory validation was not performed.

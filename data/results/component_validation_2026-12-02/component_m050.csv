@@ -1,0 +1,5 @@
+case_id,rule_id,component,before,after,category,aggregate_before,aggregate_after,masked_by_aggregate,selected
+M050,1,http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac,FAIL,INSUFFICIENT_INFORMATION,FAIL_TO_UNKNOWN,FAIL,FAIL,True,True
+M050,3,http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac,PASS,INSUFFICIENT_INFORMATION,OTHER_STATUS_CHANGE,PASS,INSUFFICIENT_INFORMATION,False,True
+M050,5,http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac,PASS,INSUFFICIENT_INFORMATION,OTHER_STATUS_CHANGE,PASS,INSUFFICIENT_INFORMATION,False,True
+M050,10,http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac,PASS,INSUFFICIENT_INFORMATION,OTHER_STATUS_CHANGE,PASS,INSUFFICIENT_INFORMATION,False,True

@@ -1,0 +1,632 @@
+{
+  "scope": "CONTROLLED IFC FORMULA-LEVEL COMPONENT TRANSITIONS; NOT REGULATORY VALIDATION",
+  "timestamp_utc": "2026-12-02T12:54:54.533773+00:00",
+  "python": "3.11.1",
+  "platform": "Windows-10-10.0.16299-SP0",
+  "rdflib": "7.6.0",
+  "ifcopenshell": "0.9.0.post1",
+  "pyshacl": "0.40.2",
+  "input_hashes": {
+    "src\\stair_ontology.ttl": "9259479c1667aa389382d0c613d3d7fb1e6948a8c68843cd44b38273da3dde71",
+    "src\\compliance_gui.py": "20ecf3148117ce5cbfa11d3276f7f5a799b47d9f66b6d66d9ebc7d69b22aa8e9",
+    "src\\run_mutation_study.py": "62d0e2323fd0b4430551490f0c7001f6a96aea280ff4633713f2b8e6f66c243f",
+    "src\\run_component_transition_study.py": "a22034ecea1c5999c531ac983455a98b94487eb0cec15c4eabba52776e6fb031",
+    "src\\dependency_engine.py": "b11627ecb1159e8a0cfdb67045f5b6433bd1f3d02edb832970bca023e620a99a",
+    "src\\semantic_checks.py": "14aa4436d1ec18ba87f32578ca09f76fe20737cc1199a0e8db44f93f15d53ac4",
+    "data\\fixtures\\stair_mep_mutation_base.ifc": "737ac58bd9e1a7480c40bb160b6711981a8d3ed56b60129403b430251df4eaca",
+    "data\\protocols\\mutation_cases_72.json": "e460c5c546ad45d2efe60819229b9bf03db4daacdc003d54b0ae49ab64c915c0"
+  },
+  "cases": [
+    {
+      "before": [
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 11,
+          "component": "http://example.com/stairOntology#Component_1y0GWsiNb0Tv9pmZrZbPW6",
+          "status": "PASS"
+        }
+      ],
+      "after": [
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 11,
+          "component": "http://example.com/stairOntology#Component_1y0GWsiNb0Tv9pmZrZbPW6",
+          "status": "PASS"
+        }
+      ],
+      "aggregate_before": {
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "FAIL",
+        "8": "PASS",
+        "9": "NOT_APPLICABLE",
+        "10": "PASS",
+        "11": "PASS",
+        "12": "NOT_APPLICABLE",
+        "13": "NOT_APPLICABLE",
+        "14": "NOT_APPLICABLE"
+      },
+      "aggregate_after": {
+        "1": "FAIL",
+        "2": "PASS",
+        "3": "INSUFFICIENT_INFORMATION",
+        "4": "PASS",
+        "5": "INSUFFICIENT_INFORMATION",
+        "6": "PASS",
+        "7": "FAIL",
+        "8": "PASS",
+        "9": "NOT_APPLICABLE",
+        "10": "INSUFFICIENT_INFORMATION",
+        "11": "PASS",
+        "12": "NOT_APPLICABLE",
+        "13": "NOT_APPLICABLE",
+        "14": "NOT_APPLICABLE"
+      },
+      "aggregate_changed_rules": [
+        3,
+        5,
+        10
+      ],
+      "transitions": [
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "before": "FAIL",
+          "after": "INSUFFICIENT_INFORMATION",
+          "category": "FAIL_TO_UNKNOWN",
+          "aggregate_before": "FAIL",
+          "aggregate_after": "FAIL",
+          "masked_by_aggregate": true,
+          "selected": true
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "before": "PASS",
+          "after": "INSUFFICIENT_INFORMATION",
+          "category": "OTHER_STATUS_CHANGE",
+          "aggregate_before": "PASS",
+          "aggregate_after": "INSUFFICIENT_INFORMATION",
+          "masked_by_aggregate": false,
+          "selected": true
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "before": "PASS",
+          "after": "INSUFFICIENT_INFORMATION",
+          "category": "OTHER_STATUS_CHANGE",
+          "aggregate_before": "PASS",
+          "aggregate_after": "INSUFFICIENT_INFORMATION",
+          "masked_by_aggregate": false,
+          "selected": true
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "before": "PASS",
+          "after": "INSUFFICIENT_INFORMATION",
+          "category": "OTHER_STATUS_CHANGE",
+          "aggregate_before": "PASS",
+          "aggregate_after": "INSUFFICIENT_INFORMATION",
+          "masked_by_aggregate": false,
+          "selected": true
+        }
+      ],
+      "required_count": 4,
+      "masked_count": 1,
+      "transition_categories": {
+        "FAIL_TO_UNKNOWN": 1,
+        "OTHER_STATUS_CHANGE": 3
+      },
+      "exhaustive_pair_count": 21,
+      "selector_pair_count": 4,
+      "selected_count": 4,
+      "inventory_added_candidates": [],
+      "selector_missed": [],
+      "missed": [],
+      "extra": [],
+      "candidates": [
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "reasons": [
+            "direct_or_derived_property_change:http://example.com/stairOntology#hasRiserHeight;dependency:http://example.com/stairOntology#hasRiserHeight"
+          ]
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "reasons": [
+            "direct_or_derived_property_change:http://example.com/stairOntology#hasRiserHeight;dependency:http://example.com/stairOntology#hasRiserHeight"
+          ]
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "reasons": [
+            "direct_or_derived_property_change:http://example.com/stairOntology#hasRiserHeight;dependency:http://example.com/stairOntology#hasRiserHeight"
+          ]
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "reasons": [
+            "direct_or_derived_property_change:http://example.com/stairOntology#hasRiserHeight;dependency:http://example.com/stairOntology#hasRiserHeight"
+          ]
+        }
+      ],
+      "sparql_reconstructed_parity": true,
+      "sparql_reconstructed_mismatches": [],
+      "shacl_executed": true,
+      "shacl_status_parity": true,
+      "shacl_reconstructed_parity": true,
+      "shacl_before": [
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 11,
+          "component": "http://example.com/stairOntology#Component_1y0GWsiNb0Tv9pmZrZbPW6",
+          "status": "PASS"
+        }
+      ],
+      "shacl_after": [
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 1,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 2,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 3,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 4,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 5,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 6,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "FAIL"
+        },
+        {
+          "rule_id": 7,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 8,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 9,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_1FQDceBEfBCPSnjpJVOBac",
+          "status": "INSUFFICIENT_INFORMATION"
+        },
+        {
+          "rule_id": 10,
+          "component": "http://example.com/stairOntology#Component_2HNqkEBzf7Ewu1HvuEUDP7",
+          "status": "PASS"
+        },
+        {
+          "rule_id": 11,
+          "component": "http://example.com/stairOntology#Component_1y0GWsiNb0Tv9pmZrZbPW6",
+          "status": "PASS"
+        }
+      ],
+      "shacl_before_mismatches": [],
+      "shacl_after_mismatches": [],
+      "shacl_reconstructed_mismatches": [],
+      "case_id": "M050",
+      "target_global_id": "1FQDceBEfBCPSnjpJVOBac",
+      "case_parameters": {
+        "target_rule": 10,
+        "property": "h",
+        "baseline": {
+          "h": 125.0,
+          "number of risers": 20
+        },
+        "new_value": null,
+        "notes": [
+          "Derived climb-height edit converted to h mutation with n=20"
+        ]
+      },
+      "historical_aggregate_parity": true,
+      "historical_gui_changed_rules": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "historical_gui_extra_outward": [
+        1
+      ]
+    }
+  ],
+  "summary": {
+    "n_requested": 1,
+    "n_completed": 1,
+    "total_exhaustive_pairs": 21,
+    "total_selected": 4,
+    "total_required": 4,
+    "total_masked": 1,
+    "transition_categories": {
+      "FAIL_TO_UNKNOWN": 1,
+      "OTHER_STATUS_CHANGE": 3
+    },
+    "masked_categories": {
+      "FAIL_TO_UNKNOWN": 1
+    },
+    "total_inventory_added_candidates": 0,
+    "total_selector_missed": 0,
+    "total_missed": 0,
+    "total_extra": 0,
+    "sparql_reconstruction_matches": 1,
+    "shacl_status_matches": 1,
+    "shacl_reconstruction_matches": 1,
+    "historical_aggregate_matches": 1
+  }
+}
