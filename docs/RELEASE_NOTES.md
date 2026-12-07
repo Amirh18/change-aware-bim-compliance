@@ -9,8 +9,15 @@ See [v1.2.1 release documentation](RELEASE_V1.2.1.md).
 - Four-author citation metadata synchronized.
 - Previous releases and experimental evidence preserved.
 
-Public Zenodo availability and deposited bytes must be
-confirmed before manuscript submission.
+Public Zenodo availability and deposited archive integrity were
+verified on December 7, 2026. Both internal SHA-256 manifests passed
+all 141 checksum checks. The Zenodo metadata displays MIT and
+CC BY 4.0 licenses.
+
+See [archive verification](RELEASE_CHECKLIST.md).
+
+The published v1.2.1 archive and historical computational
+results remain unchanged.
 
 The material below is retained as historical documentation.
 

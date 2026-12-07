@@ -9,8 +9,36 @@ See [v1.2.1 release documentation](RELEASE_V1.2.1.md).
 - Four-author citation metadata synchronized.
 - Previous releases and experimental evidence preserved.
 
-Public Zenodo availability and deposited bytes must be
-confirmed before manuscript submission.
+## v1.2.1 archive verification - December 7, 2026
+
+Author-executed verification of the published Zenodo archive:
+
+- [x] Public access confirmed.
+- [x] Version-specific DOI confirmed: 10.5281/zenodo.24752148.
+- [x] Archive version confirmed: v1.2.1.
+- [x] All four creators confirmed.
+- [x] Deposited file size confirmed: 559,507 bytes.
+- [x] Published MD5 checksum matched the downloaded ZIP.
+- [x] Two internal SHA-256 manifests verified.
+- [x] All 141 checksum checks passed, with zero failures.
+- [x] Zenodo metadata displays MIT and CC BY 4.0 licenses.
+- [x] File-specific licensing scope is explained in the public record.
+
+Archive MD5:
+
+`7f7a7cc668329e87f097b7915a7ea10f`
+
+Archive SHA-256 recorded from the downloaded ZIP:
+
+`29EC201E051C14C3D9C30F00F059117A1881BF2F17E0D44DB1D94B38B78A743C`
+
+The existing v1.2.1 tag and deposited archive are preserved.
+The licensing update affects Zenodo metadata, not the archive bytes.
+
+This is an author-executed archive integrity audit, not an
+independent regulatory validation or a new computational experiment.
+
+Historical release checklists below are preserved unchanged.
 
 The material below is retained as historical documentation.
 

@@ -10,6 +10,9 @@ https://doi.org/10.5281/zenodo.24752148
 GitHub repository:
 https://github.com/Amirh18/change-aware-bim-compliance
 
+Version-specific source snapshot:
+https://github.com/Amirh18/change-aware-bim-compliance/tree/v1.2.1
+
 The December 2, 2026 verification records include component-level
 JSON and CSV results, pytest XML reports, execution environment
 information, source commit identification and SHA-256 checksums.
@@ -30,5 +33,10 @@ regulatory accuracy.
 The earlier v1.2.0 archive is preserved at
 https://doi.org/10.5281/zenodo.24709093.
 
-Confirm public availability of the v1.2.1 archive before
-using this statement in the submitted manuscript.
+Public availability and deposited archive integrity were verified
+on December 7, 2026. Both internal SHA-256 manifests passed all
+141 checksum checks.
+
+Software and ontology are licensed under MIT.
+Synthetic data and documentation are licensed under CC BY 4.0,
+subject to the file-specific terms in LICENSES.md.
