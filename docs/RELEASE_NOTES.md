@@ -1,3 +1,19 @@
+# v1.2.2 - Current release context
+
+Version-specific DOI: https://doi.org/10.5281/zenodo.24927018
+
+See [v1.2.2 release documentation](RELEASE_V1.2.2.md).
+
+- Integrated timing experiment completed.
+- All 2,880 measured timing records archived.
+- All 96 existing regression tests passed.
+- Original computational implementation preserved.
+- Previous releases and historical evidence preserved.
+
+The previous release documentation follows unchanged.
+
+---
+
 # v1.2.1 - Current release context
 
 Version-specific DOI: https://doi.org/10.5281/zenodo.24752148
@@ -9,8 +25,15 @@ See [v1.2.1 release documentation](RELEASE_V1.2.1.md).
 - Four-author citation metadata synchronized.
 - Previous releases and experimental evidence preserved.
 
-Public Zenodo availability and deposited bytes must be
-confirmed before manuscript submission.
+Public Zenodo availability and deposited archive integrity were
+verified on December 7, 2026. Both internal SHA-256 manifests passed
+all 141 checksum checks. The Zenodo metadata displays MIT and
+CC BY 4.0 licenses.
+
+See [archive verification](RELEASE_CHECKLIST.md).
+
+The published v1.2.1 archive and historical computational
+results remain unchanged.
 
 The material below is retained as historical documentation.
 

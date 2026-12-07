@@ -6,12 +6,13 @@
 >
 > Amirhossein Asgari · Hosein Taghaddos · Amirmohammad Ramezanianpour · Naimeh Sadeghi
 
-This is the **v1.2.1 research reproducibility package**.
+This is the **v1.2.2 research reproducibility package**.
 
-Version-specific Zenodo DOI: [10.5281/zenodo.24752148](https://doi.org/10.5281/zenodo.24752148).
+Version-specific Zenodo DOI: [10.5281/zenodo.24927018](https://doi.org/10.5281/zenodo.24927018).
 
-This evidence and documentation update preserves the
-computational implementation and historical timing results.
+This release adds an integrated IFC-to-component-report timing
+benchmark while preserving the original computational methods
+and historical experimental evidence.
 
 It includes the December 2 component-level verification
 records, the recovered historical rc6 repair transcript,
@@ -20,9 +21,10 @@ updated provenance documentation and four-author citation metadata.
 The previous v1.2.0 release and its DOI
 https://doi.org/10.5281/zenodo.24709093 are preserved.
 
-See [v1.2.1 release documentation](docs/RELEASE_V1.2.1.md).
+See [v1.2.2 release documentation](docs/RELEASE_V1.2.2.md).
+The previous v1.2.1 release remains available at https://doi.org/10.5281/zenodo.24752148.
 The externally supplied IFC model is not included.
-Confirm public archive availability before manuscript submission.
+The public v1.2.1 archive was verified on December 7, 2026. See [release verification](docs/RELEASE_CHECKLIST.md).
 
 **Submission context:** The manuscript is prepared for its initial journal submission. Development notes and historical candidate labels refer to internal research preparation, not journal peer review. Topic-based documentation on `main` replaces earlier internal-draft labels; the published v1.2.0 tag and archived evidence remain unchanged. The retained `data/provenance/stair_ontology_rc6.ttl` is an unmodified historical development snapshot; any internal development labels within it are not journal feedback.
 
@@ -249,12 +251,20 @@ python src/run_component_transition_study.py --cases M050 --out artifacts/compon
 python src/run_component_transition_study.py --cases all --out artifacts/component_72.json
 ```
 
-Author-reported Windows results: 96/96 regression tests, 84/84 required
-component-level transitions, zero misses, 72/72 full-report reconstruction
-agreement for both engines. Later original XML/JSON/CSV records have not all been
-archived. The original rc4 Windows data are included. Independent regulatory
-assessment was not performed. Reproduce into a separate output directory rather
-than overwriting archived results.
+The December 2, 2026 verification run reproduced the previously reported
+Windows results: 96/96 regression tests, 84/84 required component-level
+transitions, zero misses, and 72/72 full-report reconstruction agreement
+for both engines.
+
+Machine-readable JSON, CSV, pytest XML, execution-environment information,
+source-commit identification and SHA-256 manifests are available in
+`data/results/component_validation_2026-12-02/`.
+
+These are newly generated verification records, not the original
+November 30 raw outputs. The original rc4 Windows data are included.
+Independent regulatory assessment was not performed.
+Reproduce into a separate output directory rather than overwriting
+archived results.
 
 ## Licensing and citation
 
@@ -265,15 +275,16 @@ The original [v1.0.0 Zenodo record](https://zenodo.org/records/24406900) is reta
 
 ## Release status
 
-- Current archival version: v1.2.1.
-- Version-specific DOI: https://doi.org/10.5281/zenodo.24752148.
-- Verify Zenodo publication and deposited bytes before submission.
+- Package version: v1.2.2.
+- Version-specific DOI: https://doi.org/10.5281/zenodo.24927018.
+- Publication and deposited-archive verification are tracked in the release checklist.
+- The previous v1.2.1 Zenodo archive was verified on December 7, 2026.
 
 - v1.2.0 is published on GitHub (tag `v1.2.0`, commit `921c9ee4369e78d003f28f6650c1b505e40a4fd8`). Its author-supplied Zenodo DOI is https://doi.org/10.5281/zenodo.24709093; external verification is pending.
 - Corrected v1.1.0 is preserved at https://doi.org/10.5281/zenodo.24518101; the old DOI does not identify v1.2.0.
 - The corrected 72-case results were recorded on 2026-11-22 UTC. Subsequent baseline and MEP/Rule 13 regression checks were author-executed; the author-executed 2026-11-30 verification reproduced all 72 archived non-timing outcomes.
 - The externally supplied model is excluded. Preserve existing licenses and fixture bytes.
-- Verify the release file manifest, tag, archive metadata and version-specific DOI before manuscript submission.
+- The previous v1.2.1 archive passed all 141 internal checksum checks.
 
 
 ## Historical development stages: rc4 dependency selection and regulatory context
@@ -316,3 +327,34 @@ commit information and SHA-256 checksums are included.
 These are newly generated verification records, not the
 original November 30 raw files. Historical timing results
 remain unchanged.
+
+## Integrated IFC-to-component-report benchmark - December 7, 2026
+
+The v1.2.2 release adds a separate integrated timing benchmark
+for all 72 controlled synthetic IFC mutations, with SPARQL and
+SHACL evaluated separately.
+
+- 144 case-engine configurations.
+- Ten measured repetitions per arm.
+- 2,880 raw timing measurements.
+- Complete reconstructed report agreement for all tested cases.
+- Median case-level speedup: 1.087x for SPARQL and 1.090x for SHACL.
+- All 96 existing regression tests passed.
+
+The measured pathway includes proposal IFC extraction,
+RDF construction, identity canonicalization, rule evaluation
+and construction of the complete in-memory component report.
+The selective pathway additionally includes dependency
+selection and report reconstruction.
+
+Baseline preparation, proposal generation, GUI display,
+disk serialization and regulatory-profile/strict-unit
+integration are outside the measured timing boundary.
+
+The original experimental records, protocol and regression XML
+are available in:
+
+[data/results/integrated_validation_2026-12-07/](data/results/integrated_validation_2026-12-07/).
+
+These results are controlled synthetic-fixture evidence,
+not independent regulatory or construction-project validation.
