@@ -1,3 +1,19 @@
+# v1.2.2 - Current release context
+
+Version-specific DOI: https://doi.org/10.5281/zenodo.24927018
+
+See [v1.2.2 release documentation](RELEASE_V1.2.2.md).
+
+- Integrated timing experiment completed.
+- All 2,880 measured timing records archived.
+- All 96 existing regression tests passed.
+- Original computational implementation preserved.
+- Previous releases and historical evidence preserved.
+
+The previous release documentation follows unchanged.
+
+---
+
 # v1.2.1 - Current release context
 
 Version-specific DOI: https://doi.org/10.5281/zenodo.24752148

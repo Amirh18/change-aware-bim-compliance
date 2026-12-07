@@ -1,17 +1,17 @@
-# Data Availability Statement - v1.2.1
+# Data Availability Statement - v1.2.2
 
 The research source code, ontology, synthetic IFC fixtures,
 mutation protocol, available experimental records and
 reproducibility documentation are provided through the
 version-specific research archive:
 
-https://doi.org/10.5281/zenodo.24752148
+https://doi.org/10.5281/zenodo.24927018
 
 GitHub repository:
 https://github.com/Amirh18/change-aware-bim-compliance
 
 Version-specific source snapshot:
-https://github.com/Amirh18/change-aware-bim-compliance/tree/v1.2.1
+https://github.com/Amirh18/change-aware-bim-compliance/tree/v1.2.2
 
 The December 2, 2026 verification records include component-level
 JSON and CSV results, pytest XML reports, execution environment
@@ -33,9 +33,15 @@ regulatory accuracy.
 The earlier v1.2.0 archive is preserved at
 https://doi.org/10.5281/zenodo.24709093.
 
-Public availability and deposited archive integrity were verified
-on December 7, 2026. Both internal SHA-256 manifests passed all
-141 checksum checks.
+The December 7, 2026 integrated benchmark includes 2,880 raw
+timing measurements, 144 configuration summaries, execution
+provenance and final regression XML evidence.
+
+The previous v1.2.1 archive (https://doi.org/10.5281/zenodo.24752148)
+was verified on December 7, 2026.
+
+Confirm publication and deposited-file integrity of v1.2.2
+before using this statement in the submitted manuscript.
 
 Software and ontology are licensed under MIT.
 Synthetic data and documentation are licensed under CC BY 4.0,

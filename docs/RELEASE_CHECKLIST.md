@@ -1,3 +1,25 @@
+# v1.2.2 - Current release checklist
+
+Version-specific DOI: https://doi.org/10.5281/zenodo.24927018
+
+- [x] Complete 72-case integrated timing experiment.
+- [x] Verify report reconstruction parity.
+- [x] Archive JSON and CSV experimental records.
+- [x] Pass all 96 existing regression tests.
+- [x] Archive final pytest XML.
+- [x] Preserve previous computational methods and evidence.
+- [x] Reserve the v1.2.2 Zenodo DOI.
+- [ ] Verify final release documentation and checksum manifests.
+- [ ] Publish the GitHub v1.2.2 release.
+- [ ] Deposit the exact release archive on Zenodo.
+- [ ] Publish and verify the version-specific DOI.
+- [ ] Verify the deposited archive and its internal checksums.
+- [ ] Synchronize manuscript and supplemental materials.
+
+Previous release checklists follow unchanged.
+
+---
+
 # v1.2.1 - Current release context
 
 Version-specific DOI: https://doi.org/10.5281/zenodo.24752148
